@@ -274,3 +274,265 @@ so I switched to block-aware line breaks and kept table rows intact. When splitt
 I checked citations against the printed document, found a 2-page offset, and fixed it by
 reading page numbers from the footer instead of hard-coding an offset. I logged the remaining
 weakness, table headers separated from data rows, to measure once I had evals."
+---
+
+# Chapter 4 — Chunking: pages → retrievable pieces
+
+## Key ideas
+- Pages are a bad retrieval unit: sizes varied 10× (686 → 7,118 chars). Big pages = blurry
+  embeddings that match nothing well and flood the LLM's context; small pages may be too thin.
+- Chunking = cutting text into similar-sized pieces so each is about roughly one thing.
+- Overlap = each chunk repeats the end of the previous one, so a boundary doesn't fully orphan a fact.
+- Tokens: models read tokens (word pieces), not characters. Rule of thumb ≈ 4 chars/token for
+  English prose; numbers/tables split into MORE tokens. bge-small (embedding model) max = 512 tokens;
+  anything beyond is SILENTLY cut off → never embedded → never retrievable.
+  1,000 chars ≈ 250 (prose) to 400 (tables) tokens → safely under 512 (verified in Chapter 5).
+- Stable chunk IDs (AAPL_10-K_2026-09-26_p055_c00): re-indexing updates instead of duplicating,
+  and golden-set answers can point at a chunk.
+- Each step reads the previous folder and never modifies it: raw → parsed → chunks
+  (like raw → staging → curated in a warehouse).
+
+## How data is stored at each step
+```
+data\
+├── raw\AAPL\       AAPL_10-K_2026-09-26.htm (+ .json metadata)   ← step 2
+├── parsed\AAPL\    AAPL_10-K_2026-09-26.jsonl  (65 rows, one per PAGE)   ← step 3
+├── chunks\AAPL\    AAPL_10-K_2026-09-26.jsonl  (318 rows, one per CHUNK) ← step 4
+└── qdrant\         vector index (318 points)   ← step 5
+```
+
+## Design decision: Option A vs B
+- A: chunk the whole document → chunks can span pages → citation ambiguity + mixed topics.
+- B (chosen): chunk each page separately → every chunk has exactly one printed_page; page 55's
+  country table stays one chunk. Cost: content continuing across a page break gets split.
+
+## How the chunker evolved (iteration story)
+**v1 — Exact 1,000-char cuts, 150 overlap**
+- Result: 296 chunks, min/avg/max 159 / 907 / 1000. Page 55 = 1 chunk ✅
+- Saw: page 29 chunk 0 ended "...a different mi" (cut mid-word "mix").
+  Overlap saved the fact (chunk 1 had the full sentence), but blind cuts could split a number
+  like 416,161 → "416," | "161".
+
+**v2 — Cut at the nearest line break (else space) before the limit; start at a line start**
+- Result: 318 chunks, min/avg/max 47 / 832 / 999. Trade-off: slightly uneven sizes for intact
+  words, rows and sentences.
+- Saw: chunk 0 now runs "Gross Margin..." → "...higher costs." ✅
+- Chunk 1 still starts mid-sentence ("increased during 2026...") because the overlap zone sits
+  inside one long paragraph with no line break → falls back to a space. Acceptable: words intact.
+
+**Investigated small chunks (< 200 chars)** instead of assuming they were junk:
+- "Item 4. Mine Safety Disclosures / Not applicable." (47 chars) = a complete section. Keep.
+- A small table WITH its header row = an excellent chunk.
+- One orphaned table tail (income tax rows, no years/label: p046_c03) = the same table-header problem → Phase 3.
+- Decision: keep all; size ≠ value.
+
+## Questions I asked
+**Q: Will a chunk go to the next page?**
+A: Depends on the design → Option A (yes) vs Option B (no). Chose B for exact citations.
+
+**Q: How is the parsed doc stored right now?**
+A: One JSONL file per filing, one line per page (65 rows). Columns: doc_id, ticker, company_name,
+form, report_date, source_url, page, printed_page, n_chars, text.
+
+**Q: How is a chunk stored? Show one full record.**
+A: Same format: data/chunks/AAPL/...jsonl, one line per chunk (318 rows). A record has:
+- content: `text` → what gets embedded and what the LLM reads
+- metadata: chunk_id, doc_id, ticker, company_name, report_date, source_url, page,
+  printed_page, chunk_index, n_chars → citations, filtering, debugging
+Metadata is copied down from earlier steps (source_url from step 2, printed_page from step 3,
+chunk_id/chunk_index from step 4). Provenance flows all the way to the chunk.
+
+**Q: 1,000 chars = 250 tokens and the bge-small limit — I don't get it.**
+A: Tokenizers split text into tokens; models have token limits. bge-small takes ≤512 tokens and
+silently drops the rest. 1,000 chars ≈ 250–400 tokens, so it always fits.
+
+**Q: The embedding model can handle chunks of size 512?**
+A: 512 TOKENS (~2,000 chars of prose, fewer for tables), not 512 characters.
+
+**Q: Chunk 0 starts with "ed"?**
+A: No. `.Substring(Length - 120)` shows the LAST 120 chars, and that window started mid-word.
+`.Substring(0, 120)` shows the real start: "Gross Margin...".
+
+## Gotchas
+- Assigning a PowerShell variable ($c = ...) prints nothing. Run $c.Count etc. to see inside.
+- `.Substring(Length - N)` = last N chars (window can start mid-word); `.Substring(0, N)` = first N.
+- PowerShell 5.1 shows UTF-8 text wrong (Company's → Companyâ€™s). The data is fine;
+  use `Get-Content -Encoding UTF8`.
+- Always ask: is the problem in the data, or in how I'm viewing it? ("ed" window, %20 URL, â€™)
+
+## Commands I used
+uv run python scripts/chunk_pages.py --ticker AAPL [--chunk-size 1000] [--overlap 150] [--force]
+Get-Content data\chunks\AAPL\*.jsonl -Encoding UTF8 | ConvertFrom-Json | Where-Object n_chars -lt 200 | Format-List
+Get-Content data\chunks\AAPL\*.jsonl -Encoding UTF8 | ConvertFrom-Json | Where-Object chunk_id -eq "AAPL_10-K_2026-09-26_p055_c00" | Format-List
+
+## Interview version
+"I chunked per page so every chunk maps to exactly one printed page, which keeps citations exact.
+The first version cut at fixed character counts and I caught it splitting words mid-sentence,
+which in financial tables could split a number, so I moved cuts to line and word boundaries and
+accepted slightly uneven sizes. I sized chunks against the embedding model's 512-token limit,
+since overflow is silently truncated, and I investigated the small leftover chunks instead of
+filtering them blindly. Most were complete sections or self-contained tables."
+
+---
+
+
+# Chapter 5 — Embeddings, vector index, first search
+
+## Key ideas
+- Embedding = text → list of numbers (384 for bge-small) = coordinates for MEANING.
+  Similar meaning → close vectors, even with different words ("net sales" ≈ "revenue").
+- Cosine similarity compares two vectors: closer to 1 = more similar.
+  Scores are RELATIVE: bge squeezes scores into ~0.3–1.0 (even "pasta" scored 0.35).
+  Use the RANKING, not a fixed threshold.
+- Model: BAAI/bge-small-en-v1.5 (384 dims, 512-token limit, ~130 MB, MIT licence, uncased).
+- Tokens: "478,834" → 47 | ##8 | , | 83 | ##4 (## = continues previous piece). Numbers and "|"
+  are expensive. Prose ~4.7 chars/token; dense tables ~2.3 chars/token.
+- Vector DB (Qdrant local mode = a folder: data/qdrant, gitignored):
+  collection = table; point = row (id + vector + payload); payload = metadata + text;
+  upsert = insert-or-update (like SQL MERGE).
+- Only the TEXT is embedded. Metadata + text go in the payload: the vector is how we FIND a chunk,
+  the payload is what we GET BACK (text for the LLM, printed_page/source_url for citations,
+  ticker/date for filtering).
+- Query side: embed the question with the SAME model (different models = different "maps").
+  bge uses a query-only prefix: "Represent this sentence for searching relevant passages: "
+  → asymmetric retrieval (queries ≠ passages).
+
+## How step 5 evolved (iteration story)
+**5a — Demo on 4 sentences** (embedding_demo.py): 384 numbers each; same meaning/different words
+  = 0.830, same domain = 0.537, unrelated = 0.351 → scores are relative.
+**5b — Measured real tokens** (check_tokens.py) instead of trusting "4 chars/token":
+  avg 176, max 411 tokens (dense table, 2.3 chars/token), 0 chunks over 512 → ~20% headroom.
+  Also found: "Greater / China" header split inside a table cell (another table parsing flaw).
+**5c — Built the index** (build_index.py): 318 points in ~40s (~8 chunks/s on i5 CPU).
+  Re-run → still 318 (idempotent: uuid5(chunk_id) gives the same ID every run).
+  Saw: re-run re-embeds everything (40s) even with no changes → TODO: skip unchanged chunks (text hash).
+  Fixed FutureWarning: get_sentence_embedding_dimension → get_embedding_dimension.
+**5d — First searches** (search.py):
+  - "revenue 2026" → income statement in top 2 ✅ ("revenue" matched "net sales");
+    #3 = product launch list = semantic drift.
+  - "sell in China" → segment table (Greater China $82,378M) #2 ✅, but p.55 country table NOT
+    in top 5 (no "Apple" in chunk, split "China (1)" row); scores bunched 0.685–0.661.
+  - "mine safety" → #1 = table of contents (keyword magnet), #2 = exact answer ✅.
+    Display showed "p.None" (TOC has no printed page) → citation fallback needed in step 6.
+
+## Questions I asked
+**Q: When chunks are embedded, what happens to the metadata?**
+A: Not embedded. Stored unchanged as the payload in the same Qdrant point as the vector.
+
+**Q: Is this common for all vector databases?**
+A: Vector DBs (Qdrant, Chroma, Weaviate, Pinecone, pgvector) store vector + data together.
+Vector LIBRARIES (FAISS, hnswlib, Annoy) store only vectors + numeric IDs; you look up the text
+yourself. At very large scale, teams often keep only IDs/small metadata in the vector DB and the
+full text in a separate store (S3/Postgres).
+
+**Q: How did 946 chars become 411 tokens if the rule is 4 chars/token?**
+A: The rule is an average for prose. Tables are numbers + separators: each "|", "$", "," is a token
+and numbers split into pieces → ~2.3 chars/token. Size chunks for the WORST case, not the average.
+
+**Q: Explain "the upsert is idempotent".**
+A: Upsert = update if the ID exists, insert if not. Idempotent = running once or many times gives
+the same result. uuid5 always maps a chunk_id to the same UUID → run 2 updates the same 318 points
+(no 636). A random uuid4 would have duplicated every chunk.
+
+## Gotchas
+- HF_TOKEN warning: harmless (model is cached; token only raises download limits).
+- Qdrant local mode allows ONE process at a time ("already accessed by another instance").
+- Table of contents = keyword magnet; printed_page is None for cover/TOC.
+
+## Commands I used
+uv add sentence-transformers qdrant-client
+uv run python scripts/embedding_demo.py
+uv run python scripts/check_tokens.py
+uv run python scripts/build_index.py --ticker AAPL [--recreate]
+uv run python scripts/search.py "your question" [--k 5]
+
+## Interview version — "How did you choose your chunk size?"
+"Constraint first: bge-small takes at most 512 tokens and silently truncates the rest. Then I
+measured with the real tokenizer instead of the 4-chars-per-token rule: prose was ~4.7, but
+financial tables only ~2.3, so I sized for the worst case. At 1,000 characters the densest table
+chunk was 411 tokens, ~20% headroom. It also balances relevance: big chunks blur topics, tiny
+chunks lose context like table headers. And it's a starting point I tuned with evals."
+(Follow-up "why not chunk by tokens?" → valid and more precise; I chose characters for simplicity
+and verified token counts. With a smaller-limit model I'd switch.)
+
+## Interview version — retrieval
+"My first searches already showed three distinct failure modes: semantic drift, where a product
+launch list matched a revenue question; a keyword magnet, where the table of contents ranked first
+for section questions; and missing context, where a country sales table never mentioned the
+company name. Rather than patching them ad hoc, I built a golden set to measure recall first,
+so each fix like reranking or contextual headers had to beat a baseline."
+
+
+# Chapter 6 — Retrieve + generate: the first cited answer
+
+## Key ideas
+- RAG = Retrieve (top-k chunks) → Augment (put them in the prompt as numbered sources) →
+  Generate (LLM answers ONLY from them, citing [1], [2]...).
+- Ollama runs open-source LLMs locally as a background server at http://localhost:11434.
+  ask.py "connects" to it with a plain HTTP POST (httpx), the same pattern as the SEC API.
+  `ollama run` is just a chat window on top of the same server.
+- Model: llama3.2:3b (~2 GB, 4-bit quantized; Llama 3.2 Community License).
+  Alternatives: Phi-4-mini (MIT), Qwen2.5-3B (the 3B size is research/non-commercial licence).
+- Chat messages have roles: system (rules) + user (sources + question).
+- temperature 0 = most likely word every time → repeatable answers (needed for facts + evals).
+- num_ctx = context window (prompt + answer tokens). Older Ollama default 2,048; our prompts were
+  ~1,100–1,800 tokens. Overflow is SILENTLY dropped from the start → set num_ctx 4096 explicitly.
+- On CPU, reading the prompt dominates latency (1,783 tokens → 85s; answer took ~5s).
+  More chunks (k) = more chance of the answer but slower answers → a trade-off to measure.
+
+## Why RAG: the model alone
+- Asked about FY2026: "I don't have information... knowledge cutoff December 2023."
+- Asked about FY2023 (inside training): over-refused ("I can't help with that"), then deflected
+  ("check Apple's website"). Small models are inconsistent; wording matters.
+- Same model + retrieved pages → correct cited answers. The model reads and writes;
+  RAG brings it the facts.
+
+## First results (iteration story)
+| Question | Answer | Correct | Citation faithful |
+|---|---|---|---|
+| Revenue 2026 | $478,834M [1] p.26 | ✅ | ✅ verified: chunk has "Total net sales \| $ \| 478,834" |
+| Greater China 2026 | $82,378M [1] p.25 | ✅ | ❌ [1] = narrative chunk WITHOUT the number |
+| Mine safety | Not applicable [2] p.21 | ✅ | ✅ (LLM ignored the TOC keyword magnet at #1) |
+| Microsoft (trap) | "I could not find this..." | ✅ | n/a |
+- Verified citations by searching which chunks contain "82,378": p027_c03, p054_c02, p055_c00,
+  NOT p027_c04. Small models cite the most topic-relevant source, not the one holding the fact.
+- [1] and [3] were on the same printed page, so the page was right BY LUCK.
+- Cheap automatic check for Phase 2: does the cited chunk contain the number in the answer?
+- Rephrasing the China question in the document's words ("net sales in Greater China in 2026")
+  pulled p.55 into the top 5 → query wording affects retrieval.
+- Microsoft trap: retrieval ALWAYS returns k results (Apple chunks at 0.685, same as real hits),
+  so a score threshold can't detect "no answer". The LLM's refusal rule is the safety net.
+- Also seen: "Services (1)" row split by a footnote marker (same table flaw as "China (1)").
+
+## Questions I asked
+**Q: Have we connected Ollama to our solution?**
+A: Not until ask.py. Before, we chatted with the model directly and searched separately.
+ask.py's generate() sends an HTTP POST to localhost:11434/api/chat; Ollama's background server
+(tray icon) loads the model and returns JSON. No plugin or configuration needed.
+
+**Q: Did we use reciprocal reranking?**
+A: No, pure dense vector search, top-5 by cosine. Two different Phase 3 techniques:
+- Reciprocal Rank Fusion (RRF): merges BM25 (keyword) + dense rankings using only ranks:
+  score = Σ 1/(60 + rank). Chunks ranking well in both rise. Would likely help p.55 ("China").
+- Reranking: a cross-encoder reads question + chunk TOGETHER and re-scores the top ~20.
+  Slower but more accurate; would help with keyword magnets and semantic drift.
+- Typical pipeline: BM25 + dense → RRF → top 20 → cross-encoder → top 5 → LLM.
+Baseline first (Phase 2), then add one at a time and measure.
+
+## Gotchas
+- Ollama must be running (tray icon); ask.py prints a friendly error if not.
+- The first call is slower (model load).
+- Answer correctness ≠ citation faithfulness. Measure both.
+
+## Commands I used
+ollama pull llama3.2:3b ; ollama list ; ollama run llama3.2:3b ; ollama ps
+uv run python scripts/ask.py "your question" [--k 5] [--llm llama3.2:3b]
+
+## Interview version
+"The end-to-end pipeline runs fully locally: bge-small retrieval from Qdrant, then a 3B Llama
+model via Ollama, answering only from numbered sources with citations. I tested it with a trap
+question about a company not in the index: retrieval still returned five chunks with normal-
+looking scores, so a similarity threshold couldn't catch it, but the prompt's refusal rule did.
+I also verified citations rather than trusting them, and found a case where the answer was correct
+but cited the wrong chunk. That's why my evals score answer correctness and citation faithfulness
+separately."

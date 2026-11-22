@@ -45,3 +45,36 @@
 - Table header rows (years) can separate from data rows
 - No section detection (Item 1A / 7 / 8)
 - Footer regex tuned to Apple
+
+## Phase 1 · Step 5 — Embed + index ✅ (2026-11-22)
+**Done**
+- bge-small-en-v1.5 via sentence-transformers; Qdrant local mode (data/qdrant), collection fin_rag_chunks
+- scripts/build_index.py: 318 points, ~40s on CPU (~8 chunks/s), idempotent (uuid5 IDs)
+- scripts/check_tokens.py: max 411 tokens, 0 over 512
+- scripts/search.py: semantic search with bge query instruction
+
+**Decisions**
+- Embed text only; metadata + text as payload (contextual headers → test in Phase 3)
+- Qdrant local mode (no Docker); cosine distance; normalized embeddings
+
+**Observations / TODO Phase 3**
+- Failure modes seen: semantic drift (Q1 #3), keyword magnet TOC (Q3 #1), missing context (p.55 not in top 5)
+- Skip re-embedding unchanged chunks (text hash)
+- printed_page None for cover/TOC → citation fallback in step 6
+
+
+## Phase 1 · Step 6 — Retrieve + generate ✅ (2026-11-22)
+**Done**
+- Ollama + llama3.2:3b (local, CPU); scripts/ask.py: retrieve top-5 → numbered sources → cited answer
+- temperature 0, num_ctx 4096; page_label() fallback for unnumbered pages
+- First run: 4/4 answers correct, 3/4 citations faithful; trap question correctly refused
+- Speed: ~5–6 tokens/s generation; 48–85s per question (prompt reading dominates)
+
+**Decisions**
+- Call Ollama's HTTP API with httpx (no extra dependency)
+- Strict system prompt: sources only, cite every fact, exact refusal phrase
+
+**Open questions / TODO**
+- Citation faithfulness errors (Q2) → automatic "cited chunk contains the number" check in Phase 2
+- k vs latency trade-off → measure
+- TOC keyword magnet still ranks #1 for section questions
