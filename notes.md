@@ -256,6 +256,10 @@ delete first, then extract. Proof: "fasb.org/us-gaap" in text → False.
 - Searching "Total net sales" also matches sentences, not just table rows (8 pages vs 5 rows).
 - Page sizes vary 10× (719 → 7,118 chars), so pages are a bad retrieval unit → chunking next.
 - FOOTER_RE is tuned to Apple's format; check it on other companies (Phase 3).
+- - Page 55 (719 chars) = net sales by country table: short page, high value. Size ≠ value.
+- Footnote markers like "China (1)" can split a table row: label on one line, numbers on the next.
+- A number's meaning = row label + column header (year) + unit ("in millions"), and these live in
+  different places. Chunking must keep them together → core challenge of financial RAG.
 
 ## Commands I used
 uv add beautifulsoup4 lxml

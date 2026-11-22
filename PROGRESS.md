@@ -29,7 +29,19 @@
 - SEC_USER_AGENT via env var: keeps email out of repo; config not code (→ .env in Phase 3)
 - Filing is post-LLM-cutoff → answers must come from retrieval, not model memory
 
+## Phase 1 · Step 3 — Naive parsing ✅ (2026-11-21)
+**Done**
+- scripts/parse_10k.py: HTML → clean text, one JSONL record per printed page
+  → data/parsed/AAPL/AAPL_10-K_2026-09-26.jsonl (65 pages, ~234K chars)
+- Removes hidden XBRL block, block-aware line breaks, table cells joined with " | "
+- printed_page read from footer (offset of 2 vs page index); footer line stripped
 
+**Decisions**
+- BeautifulSoup + lxml (forgiving, standard); Docling/Unstructured comparison deferred to Phase 3
+- Store both page (position) and printed_page (citations)
+- JSONL output, cached; --force to re-parse
 
-**Open questions**
-- None
+**Open questions / TODO Phase 3**
+- Table header rows (years) can separate from data rows
+- No section detection (Item 1A / 7 / 8)
+- Footer regex tuned to Apple
