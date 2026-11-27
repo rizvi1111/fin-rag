@@ -667,3 +667,8 @@ against the embedding model's token limit, bge-small embeddings in Qdrant, and a
 Ollama that answers only from numbered sources. A smoke test with automatic checks got all 10 answers
 right, refused both trap questions, and exposed two citation-faithfulness errors. It also showed my
 page-level retrieval metric was too generous, which is why my Phase 2 evals score retrieval at chunk level."
+
+- Hit@k = for each question, did AT LEAST ONE correct result appear in the top k? (yes=1 / no=0).
+  Averaged over questions = hit rate. "@5" = top 5 = the number of chunks we send the LLM.
+  Siblings: Recall@k (share of all correct results found), MRR (how high the first correct one ranked:
+  #1 = 1.0, #2 = 0.5, #5 = 0.2). Ours is page-level for now → chunk-level in Phase 2.
