@@ -1,2 +1,4 @@
 timestamp,mode,golden,k,depth,embed_model,note,n,hit,cov_k,all_k,cov_10,cov_depth,mrr,avg_retrieval_s
 20261127_1611,retrieval,v1,5,20,BAAI/bge-small-en-v1.5,"baseline: bge-small, 1000/150 chunks, no rerank",21,0.905,0.881,0.857,1.0,1.0,0.724,0.081
+20261127_1621,full,v1,5,20,BAAI/bge-small-en-v1.5,llama3.2:3b,g001 g005 g016 g003,full-mode test,4,0.667,0.667,0.667,1.0,1.0,0.478,1.0,0.333,1.0,0.0,63.83
+20261127_1820,retrieval,v1,5,20,BAAI/bge-small-en-v1.5,,all,"baseline: bge-small, 1000/150 chunks, no rerank",21,0.905,0.881,0.857,1.0,1.0,0.724,,,,,0.073
