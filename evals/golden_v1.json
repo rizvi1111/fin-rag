@@ -315,6 +315,476 @@
       "evidence_chunks": {},
       "expected_chunks": [],
       "expected_pages": []
+    },
+    {
+      "id": "g011",
+      "origin": "new",
+      "type": "table",
+      "weak_spot": [
+        "yearless_table"
+      ],
+      "question": "What was Apple's research and development expense in fiscal 2025?",
+      "expected": "$34,550 million",
+      "expected_numbers": [
+        "34,550"
+      ],
+      "evidence_numbers": [
+        "34,550"
+      ],
+      "evidence_phrases": [],
+      "evidence_chunks": {
+        "34,550": [
+          "AAPL_10-K_2026-09-26_p029_c01",
+          "AAPL_10-K_2026-09-26_p034_c00",
+          "AAPL_10-K_2026-09-26_p054_c02",
+          "AAPL_10-K_2026-09-26_p054_c03"
+        ]
+      },
+      "expected_chunks": [
+        "AAPL_10-K_2026-09-26_p029_c01",
+        "AAPL_10-K_2026-09-26_p034_c00",
+        "AAPL_10-K_2026-09-26_p054_c02",
+        "AAPL_10-K_2026-09-26_p054_c03"
+      ],
+      "expected_pages": [
+        27,
+        32,
+        52
+      ]
+    },
+    {
+      "id": "g012",
+      "origin": "new",
+      "type": "table",
+      "weak_spot": [
+        "yearless_table"
+      ],
+      "question": "What was Apple's provision for income taxes in fiscal 2026?",
+      "expected": "$27,062 million (effective tax rate 17.0%)",
+      "expected_numbers": [
+        "27,062"
+      ],
+      "evidence_numbers": [
+        "27,062"
+      ],
+      "evidence_phrases": [],
+      "evidence_chunks": {
+        "27,062": [
+          "AAPL_10-K_2026-09-26_p030_c00",
+          "AAPL_10-K_2026-09-26_p034_c00",
+          "AAPL_10-K_2026-09-26_p034_c01",
+          "AAPL_10-K_2026-09-26_p046_c03",
+          "AAPL_10-K_2026-09-26_p047_c00",
+          "AAPL_10-K_2026-09-26_p047_c01"
+        ]
+      },
+      "expected_chunks": [
+        "AAPL_10-K_2026-09-26_p030_c00",
+        "AAPL_10-K_2026-09-26_p034_c00",
+        "AAPL_10-K_2026-09-26_p034_c01",
+        "AAPL_10-K_2026-09-26_p046_c03",
+        "AAPL_10-K_2026-09-26_p047_c00",
+        "AAPL_10-K_2026-09-26_p047_c01"
+      ],
+      "expected_pages": [
+        28,
+        32,
+        44,
+        45
+      ]
+    },
+    {
+      "id": "g013",
+      "origin": "new",
+      "type": "table",
+      "weak_spot": [
+        "split_row",
+        "split_header"
+      ],
+      "question": "What were Apple's net sales in China, including Hong Kong and Taiwan, in fiscal 2025?",
+      "expected": "$64,377 million",
+      "expected_numbers": [
+        "64,377"
+      ],
+      "evidence_numbers": [
+        "64,377"
+      ],
+      "evidence_phrases": [],
+      "evidence_chunks": {
+        "64,377": [
+          "AAPL_10-K_2026-09-26_p027_c03",
+          "AAPL_10-K_2026-09-26_p054_c02",
+          "AAPL_10-K_2026-09-26_p055_c00"
+        ]
+      },
+      "expected_chunks": [
+        "AAPL_10-K_2026-09-26_p027_c03",
+        "AAPL_10-K_2026-09-26_p054_c02",
+        "AAPL_10-K_2026-09-26_p055_c00"
+      ],
+      "expected_pages": [
+        25,
+        52,
+        53
+      ]
+    },
+    {
+      "id": "g014",
+      "origin": "new",
+      "type": "table",
+      "weak_spot": [
+        "split_row",
+        "ambiguous_label"
+      ],
+      "question": "What were Apple's Services net sales in fiscal 2026?",
+      "expected": "$123,301 million",
+      "expected_numbers": [
+        "123,301"
+      ],
+      "evidence_numbers": [
+        "123,301"
+      ],
+      "evidence_phrases": [],
+      "evidence_chunks": {
+        "123,301": [
+          "AAPL_10-K_2026-09-26_p028_c00",
+          "AAPL_10-K_2026-09-26_p034_c00",
+          "AAPL_10-K_2026-09-26_p041_c00"
+        ]
+      },
+      "expected_chunks": [
+        "AAPL_10-K_2026-09-26_p028_c00",
+        "AAPL_10-K_2026-09-26_p034_c00",
+        "AAPL_10-K_2026-09-26_p041_c00"
+      ],
+      "expected_pages": [
+        26,
+        32,
+        39
+      ]
+    },
+    {
+      "id": "g015",
+      "origin": "new",
+      "type": "table",
+      "weak_spot": [
+        "split_row"
+      ],
+      "question": "What were Apple's iPad net sales in fiscal 2026?",
+      "expected": "$27,929 million (relatively flat vs 2025)",
+      "expected_numbers": [
+        "27,929"
+      ],
+      "evidence_numbers": [
+        "27,929"
+      ],
+      "evidence_phrases": [],
+      "evidence_chunks": {
+        "27,929": [
+          "AAPL_10-K_2026-09-26_p028_c00",
+          "AAPL_10-K_2026-09-26_p041_c00"
+        ]
+      },
+      "expected_chunks": [
+        "AAPL_10-K_2026-09-26_p028_c00",
+        "AAPL_10-K_2026-09-26_p041_c00"
+      ],
+      "expected_pages": [
+        26,
+        39
+      ]
+    },
+    {
+      "id": "g016",
+      "origin": "new",
+      "type": "fact",
+      "weak_spot": [
+        "toc_magnet"
+      ],
+      "question": "Does Apple report any unresolved staff comments from the SEC?",
+      "expected": "None",
+      "expected_numbers": [],
+      "evidence_numbers": [],
+      "evidence_phrases": [
+        "Unresolved Staff Comments None"
+      ],
+      "notes": "Phrase includes the answer so the table of contents (p002_c00) is not counted as evidence",
+      "evidence_chunks": {
+        "Unresolved Staff Comments None": [
+          "AAPL_10-K_2026-09-26_p022_c00"
+        ]
+      },
+      "expected_chunks": [
+        "AAPL_10-K_2026-09-26_p022_c00"
+      ],
+      "expected_pages": [
+        20
+      ]
+    },
+    {
+      "id": "g020",
+      "origin": "new",
+      "type": "table",
+      "weak_spot": [],
+      "question": "What was Apple's total gross margin percentage in fiscal 2026?",
+      "expected": "48.8%",
+      "expected_numbers": [
+        "48.8"
+      ],
+      "evidence_numbers": [
+        "48.8"
+      ],
+      "evidence_phrases": [],
+      "evidence_chunks": {
+        "48.8": [
+          "AAPL_10-K_2026-09-26_p029_c00"
+        ]
+      },
+      "expected_chunks": [
+        "AAPL_10-K_2026-09-26_p029_c00"
+      ],
+      "expected_pages": [
+        27
+      ]
+    },
+    {
+      "id": "g021",
+      "origin": "new",
+      "type": "calculation",
+      "weak_spot": [
+        "multi_number"
+      ],
+      "question": "What was Apple's operating income in fiscal 2026, and how much did it increase from fiscal 2025?",
+      "expected": "2026: $158,063 million; 2025: $133,050 million; increase of $25,013 million",
+      "expected_numbers": [
+        "158,063",
+        "133,050",
+        "25,013"
+      ],
+      "evidence_numbers": [
+        "158,063",
+        "133,050"
+      ],
+      "evidence_phrases": [],
+      "evidence_chunks": {
+        "158,063": [
+          "AAPL_10-K_2026-09-26_p034_c00",
+          "AAPL_10-K_2026-09-26_p054_c02"
+        ],
+        "133,050": [
+          "AAPL_10-K_2026-09-26_p034_c00",
+          "AAPL_10-K_2026-09-26_p054_c03"
+        ]
+      },
+      "expected_chunks": [
+        "AAPL_10-K_2026-09-26_p034_c00",
+        "AAPL_10-K_2026-09-26_p054_c02",
+        "AAPL_10-K_2026-09-26_p054_c03"
+      ],
+      "expected_pages": [
+        32,
+        52
+      ]
+    },
+    {
+      "id": "g022",
+      "origin": "new",
+      "type": "fact",
+      "weak_spot": [
+        "conflicting_figures"
+      ],
+      "question": "How much common stock did Apple repurchase in fiscal 2026, and how many shares was that?",
+      "expected": "$85.8 billion, 297 million shares",
+      "expected_numbers": [
+        "85.8",
+        "297"
+      ],
+      "evidence_numbers": [
+        "85.8"
+      ],
+      "evidence_phrases": [
+        "297 million shares"
+      ],
+      "notes": "Other statements show 86,485 (shareholders' equity) and 86,390 (cash flow, cash paid). Grade manually if the model uses those.",
+      "evidence_chunks": {
+        "85.8": [
+          "AAPL_10-K_2026-09-26_p030_c04",
+          "AAPL_10-K_2026-09-26_p051_c02"
+        ],
+        "297 million shares": [
+          "AAPL_10-K_2026-09-26_p051_c02"
+        ]
+      },
+      "expected_chunks": [
+        "AAPL_10-K_2026-09-26_p030_c04",
+        "AAPL_10-K_2026-09-26_p051_c02"
+      ],
+      "expected_pages": [
+        28,
+        49
+      ]
+    },
+    {
+      "id": "g023",
+      "origin": "new",
+      "type": "rephrased",
+      "weak_spot": [],
+      "question": "What did Apple earn after all expenses in fiscal 2026?",
+      "expected": "$132,175 million net income",
+      "expected_numbers": [
+        "132,175"
+      ],
+      "evidence_numbers": [
+        "132,175"
+      ],
+      "evidence_phrases": [],
+      "evidence_chunks": {
+        "132,175": [
+          "AAPL_10-K_2026-09-26_p034_c01",
+          "AAPL_10-K_2026-09-26_p035_c00",
+          "AAPL_10-K_2026-09-26_p037_c00",
+          "AAPL_10-K_2026-09-26_p038_c00",
+          "AAPL_10-K_2026-09-26_p041_c02"
+        ]
+      },
+      "expected_chunks": [
+        "AAPL_10-K_2026-09-26_p034_c01",
+        "AAPL_10-K_2026-09-26_p035_c00",
+        "AAPL_10-K_2026-09-26_p037_c00",
+        "AAPL_10-K_2026-09-26_p038_c00",
+        "AAPL_10-K_2026-09-26_p041_c02"
+      ],
+      "expected_pages": [
+        32,
+        33,
+        35,
+        36,
+        39
+      ]
+    },
+    {
+      "id": "g024",
+      "origin": "new",
+      "type": "rephrased",
+      "weak_spot": [],
+      "question": "How much did Apple spend on inventing new products in fiscal 2026?",
+      "expected": "$45,765 million research and development",
+      "expected_numbers": [
+        "45,765"
+      ],
+      "evidence_numbers": [
+        "45,765"
+      ],
+      "evidence_phrases": [],
+      "evidence_chunks": {
+        "45,765": [
+          "AAPL_10-K_2026-09-26_p029_c01",
+          "AAPL_10-K_2026-09-26_p034_c00",
+          "AAPL_10-K_2026-09-26_p054_c02"
+        ]
+      },
+      "expected_chunks": [
+        "AAPL_10-K_2026-09-26_p029_c01",
+        "AAPL_10-K_2026-09-26_p034_c00",
+        "AAPL_10-K_2026-09-26_p054_c02"
+      ],
+      "expected_pages": [
+        27,
+        32,
+        52
+      ]
+    },
+    {
+      "id": "g025",
+      "origin": "new",
+      "type": "trap",
+      "weak_spot": [],
+      "question": "What was Apple's revenue in fiscal 2021?",
+      "expected": "Not in the filing (should refuse); the filing covers fiscal 2024-2026",
+      "expected_numbers": [],
+      "evidence_numbers": [],
+      "evidence_phrases": [],
+      "evidence_chunks": {},
+      "expected_chunks": [],
+      "expected_pages": []
+    },
+    {
+      "id": "g026",
+      "origin": "new",
+      "type": "trap",
+      "weak_spot": [],
+      "question": "How many iPhone units did Apple sell in fiscal 2026?",
+      "expected": "Not in the filing (should refuse); Apple does not report unit sales",
+      "expected_numbers": [],
+      "evidence_numbers": [],
+      "evidence_phrases": [],
+      "evidence_chunks": {},
+      "expected_chunks": [],
+      "expected_pages": []
+    },
+    {
+      "id": "g017",
+      "origin": "new",
+      "type": "narrative",
+      "weak_spot": [
+        "toc_magnet"
+      ],
+      "question": "Who is responsible for managing Apple's cybersecurity risks, and who oversees cybersecurity at board level?",
+      "expected": "Management, led by the Head of Corporate Information Security, is responsible; the Audit and Finance Committee assists the Board with oversight",
+      "expected_numbers": [],
+      "evidence_numbers": [],
+      "evidence_phrases": [
+        "Head of Corporate Information Security, has overall responsibility",
+        "The Audit Committee assists the Board in the oversight and monitoring of cybersecurity matters"
+      ],
+      "evidence_chunks": {
+        "Head of Corporate Information Security, has overall responsibility": [
+          "AAPL_10-K_2026-09-26_p022_c00"
+        ],
+        "The Audit Committee assists the Board in the oversight and monitoring of cybersecurity matters": [
+          "AAPL_10-K_2026-09-26_p022_c02"
+        ]
+      },
+      "expected_chunks": [
+        "AAPL_10-K_2026-09-26_p022_c00",
+        "AAPL_10-K_2026-09-26_p022_c02"
+      ],
+      "expected_pages": [
+        20
+      ]
+    },
+    {
+      "id": "g018",
+      "origin": "new",
+      "type": "narrative",
+      "weak_spot": [
+        "cross_page"
+      ],
+      "question": "According to Apple, how can artificial intelligence increase the risk that errors, bugs and vulnerabilities in its products are exploited by third parties?",
+      "expected": "Exploited flaws can compromise the safety and security of users' devices; AI increases this risk by producing highly targeted phishing campaigns, generating deepfakes to bypass authentication, and finding and exploiting vulnerabilities at scale and speed",
+      "expected_numbers": [],
+      "evidence_numbers": [],
+      "evidence_phrases": [
+        "exploited by third parties, compromising the safety and",
+        "This risk increases as artificial intelligence technologies are used to produce highly targeted phishing campaigns"
+      ],
+      "notes": "Sentence breaks across printed p.9 -> p.10; needs both halves",
+      "evidence_chunks": {
+        "exploited by third parties, compromising the safety and": [
+          "AAPL_10-K_2026-09-26_p011_c08"
+        ],
+        "This risk increases as artificial intelligence technologies are used to produce highly targeted phishing campaigns": [
+          "AAPL_10-K_2026-09-26_p012_c00"
+        ]
+      },
+      "expected_chunks": [
+        "AAPL_10-K_2026-09-26_p011_c08",
+        "AAPL_10-K_2026-09-26_p012_c00"
+      ],
+      "expected_pages": [
+        9,
+        10
+      ]
     }
   ]
 }

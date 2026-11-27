@@ -672,3 +672,114 @@ page-level retrieval metric was too generous, which is why my Phase 2 evals scor
   Averaged over questions = hit rate. "@5" = top 5 = the number of chunks we send the LLM.
   Siblings: Recall@k (share of all correct results found), MRR (how high the first correct one ranked:
   #1 = 1.0, #2 = 0.5, #5 = 0.2). Ours is page-level for now → chunk-level in Phase 2.
+
+
+  ---
+
+# Chapter 8 — Golden set v1: an answer key you can trust
+
+## Key ideas
+- Golden set = the fixed answer key every change is measured against. It must be unambiguous,
+  verified against the document, and versioned (v1 tied to one exact filing).
+- Two separate jobs, two separate fields:
+  - Answer check (expected_numbers): did the ANSWER contain the right numbers? (incl. computed ones)
+  - Evidence check (evidence_numbers / evidence_phrases): did RETRIEVAL bring back the chunks
+    needed to answer? (only text that exists in the document)
+- expected_chunks are DERIVED by a script, never picked by hand: chunk IDs change whenever chunking
+  changes, and hand-picking misses chunks (the smoke key missed pages 25, 39, 52, 53 for revenue).
+- Evidence coverage > chunk recall: chunk overlap copies the same evidence into two chunks
+  (g007: p007_c01 + c02), so "share of expected chunks retrieved" punishes finding one of two
+  identical chunks. Coverage asks: of the evidence items, how many are in the top k?
+- Partial evidence is real: g005 with only 45,765 retrieved = 1 of 2 items = 50%, not a ✓.
+- weak_spot tags → Step 9 can report scores per weakness, so each Phase 3 fix is checked
+  against the weakness it targets.
+
+## How the golden set evolved (iteration story)
+**v1 schema: just add expected_chunks to the smoke format**
+- Problem: q05's 14,395 is calculated, not in the document → a number search finds nothing.
+  q08's inputs (33,708 / 37,929) weren't listed at all; q06 is text, with no numbers.
+- Fix: split expected_numbers (answer) from evidence_numbers / evidence_phrases (retrieval).
+
+**Derive script: plain substring search would be wrong**
+- "82,378" would match inside "182,378"; "27,929" (iPad) matches inside "37,929" (Mac).
+- Fix: regex with boundaries: (?<![\d,.])NUMBER(?![.,]?\d). Phrases: case-insensitive,
+  any whitespace (incl. line breaks) = one space.
+- Script also warns when an evidence item matches zero chunks → catches answer-key typos.
+
+**Verifying derived pages instead of trusting them**
+- New page p.39 for Mac: the line was "37,929 | 33,708 | 29,984" with no label → printed the line
+  before: "Mac" on its own line, same chunk. Valid evidence, but it's a split row with no footnote
+  marker → the split-row problem is wider than footnotes.
+
+**Writing new questions found new weak spots**
+- yearless_table: p054_c03 (R&D) and p046_c03 (tax) carry numbers but no years.
+- split_header: segment table header "Greater" / "China" on two lines.
+- ambiguous_label: p034_c00 has three "Services |" rows (net sales 123,301, cost of sales 29,358;
+  gross margin 93,943 on p.27). Only the parent line ("Net sales:") tells them apart.
+- conflicting_figures: buybacks = $85.8B (MD&A, Note 11), 86,485 (equity), 86,390 (cash flow).
+  A vague question has three right answers → made the question precise, other figures in notes.
+
+**The table of contents fools the answer key too**
+- "Unresolved Staff Comments" matched the TOC chunk AND the real section → the toc_magnet test
+  would have been meaningless. Fix: evidence phrase includes the answer
+  ("Unresolved Staff Comments None") → 1 chunk, p.20.
+- Same idea for g018: "highly targeted phishing campaigns" matched p.10 and p.12 → longer phrase
+  pins the passage the question is about.
+
+**Cross-page discovery**
+- Searched for pages starting with a lowercase letter → only ONE (p.10). Built g018 from it
+  (sentence breaks p.9 → p.10, needs both halves). Dropped g019 rather than invent a weak question.
+
+**Traps verified, not assumed**
+- "2021" appears only in legal text, debt notes, tax years and the stock-performance graph → no
+  2021 revenue (g025). "units" matches only Restricted Stock Units → no unit sales (g026).
+
+## Questions I asked
+**Q: What do you want from me?**
+A: Concrete actions only: save the file, validate it, answer the checks, reply "done". (Lesson for
+me: each step should end with a clear to-do list.)
+
+**Q: Is building a golden set step by step how it's done in production?**
+A: Partly. Production sets (hundreds of questions) come from real user queries/failures in logs,
+LLM-drafted Q&A reviewed by humans (e.g. RAGAS test-set generator), and expert annotation in
+high-stakes domains, kept in labelling/eval tools (Label Studio, Argilla, LangSmith, Braintrust)
+and versioned. The human VERIFICATION is what stays. LLM generators make every mistake found
+here (TOC evidence, conflicting figures, ambiguous labels, vague questions) and copy chunk wording,
+which makes retrieval look better than it is. Hand-building v1 = learning what to review for.
+
+**Q: (check) Why derive expected_chunks instead of picking them by hand?**
+A: Chunk IDs change when chunking changes (Phase 3); re-run one script and the key is correct again.
+Hand-picking also misses chunks.
+
+**Q: (check) g005 retrieves 45,765 but not 31,370: hit or miss?**
+A: Both, depending on the question asked. Any-relevant-chunk = hit; can-the-model-answer = miss.
+So store evidence per item and score coverage (50%).
+
+**Q: (check) How does the model know "Services | 123,301" is net sales?**
+A: Only from the "Net sales:" parent line. If a chunk boundary separates them → three bare
+"Services" rows → the model guesses. Fix (Phase 3): table-aware chunking that repeats the parent
+label and year header.
+
+## Gotchas
+- Evidence must exist in the document; computed answers go only in expected_numbers.
+- Curly apostrophes (’) in the filing: keep them out of evidence phrases (a straight ' won't match).
+- Pasting two commands at once in PowerShell can merge them (">>" prompt) → outputs run together.
+- -cmatch = case-sensitive match (-match ignores case).
+- "> $null" hides output; safe because nothing is written to a file (no UTF-16 issue).
+- Hand-edited fields (weak_spot, notes) survive re-runs; the script only rewrites derived fields.
+
+## Commands I used
+function Find-Chunk($pattern) { Get-Content data\chunks\AAPL\*.jsonl -Encoding UTF8 | ConvertFrom-Json | Where-Object { $_.text -match $pattern } | ForEach-Object { "--- $($_.chunk_id)  p.$($_.printed_page)"; $_.text -split "`n" | Select-String $pattern -Context 1,0 } }
+Find-Chunk "Research and development"
+uv run python -m json.tool evals\golden_v1.json > $null
+uv run python scripts/derive_expected.py [--golden evals/golden_v1.json]
+Get-Content data\parsed\AAPL\*.jsonl -Encoding UTF8 | ConvertFrom-Json | Where-Object { $_.text -cmatch "^\s*[a-z]" } | ...
+
+## Interview version
+"I built a 25-question golden set aimed at the weaknesses I'd already seen: year-less table chunks,
+split rows, table-of-contents noise, cross-page sentences, conflicting figures, and near-miss traps.
+I separated the answer check from the evidence check, because calculated answers don't exist in the
+document, and I derive the expected chunks with a script using boundary-aware number matching, so
+the key stays valid when chunking changes. Building it by hand surfaced problems an LLM generator
+would have hidden, like the table of contents counting as evidence, or buybacks having three correct
+figures depending on the statement. Next I'd scale it with LLM-drafted questions plus human review."

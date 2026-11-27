@@ -115,3 +115,23 @@
 - Step 8: golden set v1 (20–30 Qs, deliberately include known weak spots; FinanceBench sample is CC BY-NC 4.0)
 - Step 9: eval script v1 (chunk-level hit/recall@k/MRR, numbers, faithfulness, refusals, latency, run log)
 - Step 10: record baseline scores
+
+## Phase 2 · Step 8 — Golden set v1 ✅ (2026-11-27)
+**Done**
+- evals/golden_v1.json: 25 questions (9 table, 3 calculation, 3 narrative, 3 fact, 3 rephrased, 4 traps)
+- Weak-spot tags: split_row 5, multi_number 3, yearless_table 2, toc_magnet 2, split_header 1,
+  ambiguous_label 1, cross_page 1, conflicting_figures 1
+- scripts/derive_expected.py: evidence fields → evidence_chunks / expected_chunks / expected_pages (0 warnings)
+
+**Decisions**
+- Separate answer check (expected_numbers) from evidence check (evidence_numbers / evidence_phrases):
+  computed answers (14,395) aren't in the document
+- expected_chunks are derived, never hand-picked: chunk IDs change when chunking changes (Phase 3)
+- Number matching with digit-boundary regex (27,929 must not match inside 37,929)
+- Evidence phrases include the answer where needed, so the table of contents doesn't count as evidence
+- Main retrieval metric for Step 9 = evidence coverage (chunk overlap duplicates evidence → chunk recall is distorted)
+- Dropped g019: the filing has only one sentence that breaks across pages
+
+**Open questions / TODO**
+- Split rows are wider than footnotes ("Mac" with no marker on p.39) → Phase 3 parser
+- Grow to 100+ with LLM-drafted questions + human review (backlog)
