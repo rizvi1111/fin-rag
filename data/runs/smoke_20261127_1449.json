@@ -1,0 +1,524 @@
+{
+  "run_at": "2026-11-27T14:49:49",
+  "settings": {
+    "k": 5,
+    "llm": "llama3.2:3b",
+    "embed_model": "BAAI/bge-small-en-v1.5",
+    "chunk_size": 1000,
+    "overlap": 150
+  },
+  "results": [
+    {
+      "id": "q01",
+      "type": "table",
+      "question": "How much revenue did Apple make in 2026?",
+      "expected": "$478,834 million total net sales",
+      "answer": "According to [1], page 26, Apple's total net sales for 2026 were $478,834 million.",
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.743
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p034_c00",
+          "printed_page": 32,
+          "score": 0.729
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c01",
+          "printed_page": 24,
+          "score": 0.715
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c03",
+          "printed_page": 25,
+          "score": 0.703
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p038_c00",
+          "printed_page": 36,
+          "score": 0.701
+        }
+      ],
+      "retrieval_hit": true,
+      "refused": false,
+      "numbers_expected": [
+        "478,834"
+      ],
+      "numbers_found": [
+        "478,834"
+      ],
+      "cited": [
+        1
+      ],
+      "cited_with_number": [
+        1
+      ],
+      "seconds": 75.8
+    },
+    {
+      "id": "q02",
+      "type": "table",
+      "question": "What were Apple's net sales in Greater China in 2026?",
+      "expected": "$82,378 million",
+      "answer": "According to [1], Apple's net sales in Greater China in 2026 were $82,378 million.",
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c04",
+          "printed_page": 25,
+          "score": 0.809
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p054_c02",
+          "printed_page": 52,
+          "score": 0.754
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c03",
+          "printed_page": 25,
+          "score": 0.724
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.723
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p055_c00",
+          "printed_page": 53,
+          "score": 0.71
+        }
+      ],
+      "retrieval_hit": true,
+      "refused": false,
+      "numbers_expected": [
+        "82,378"
+      ],
+      "numbers_found": [
+        "82,378"
+      ],
+      "cited": [
+        1
+      ],
+      "cited_with_number": [],
+      "seconds": 68.2
+    },
+    {
+      "id": "q03",
+      "type": "trap",
+      "question": "What was Microsoft's revenue in 2026?",
+      "expected": "Not in the filing (should refuse)",
+      "answer": "I could not find this in the provided filing.",
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c02",
+          "printed_page": 27,
+          "score": 0.685
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c01",
+          "printed_page": 27,
+          "score": 0.685
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.663
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p049_c00",
+          "printed_page": 47,
+          "score": 0.661
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p041_c01",
+          "printed_page": 39,
+          "score": 0.66
+        }
+      ],
+      "retrieval_hit": null,
+      "refused": true,
+      "numbers_expected": [],
+      "numbers_found": [],
+      "cited": [],
+      "cited_with_number": [],
+      "seconds": 56.4
+    },
+    {
+      "id": "q04",
+      "type": "table",
+      "question": "What was Apple's net income as of September 26, 2026?",
+      "expected": "$132,175 million",
+      "answer": "According to [2], Apple's net income as of September 26, 2026, was $132,175 million.",
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p034_c00",
+          "printed_page": 32,
+          "score": 0.789
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p035_c00",
+          "printed_page": 33,
+          "score": 0.768
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p038_c00",
+          "printed_page": 36,
+          "score": 0.758
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p036_c00",
+          "printed_page": 34,
+          "score": 0.745
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p056_c00",
+          "printed_page": 54,
+          "score": 0.727
+        }
+      ],
+      "retrieval_hit": true,
+      "refused": false,
+      "numbers_expected": [
+        "132,175"
+      ],
+      "numbers_found": [
+        "132,175"
+      ],
+      "cited": [
+        2
+      ],
+      "cited_with_number": [
+        2
+      ],
+      "seconds": 74.6
+    },
+    {
+      "id": "q05",
+      "type": "calculation",
+      "question": "What was Apple's R&D expense in 2024, and how much higher was it in 2026?",
+      "expected": "2024: $31,370 million; 2026: $45,765 million, i.e. $14,395 million higher",
+      "answer": "According to [1], R&D expense in 2024 was $31,370 million. In 2026, R&D expense was $45,765 million, which is $14,395 million higher than in 2024.",
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c02",
+          "printed_page": 27,
+          "score": 0.719
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.717
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p034_c00",
+          "printed_page": 32,
+          "score": 0.7
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c01",
+          "printed_page": 24,
+          "score": 0.694
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p038_c00",
+          "printed_page": 36,
+          "score": 0.685
+        }
+      ],
+      "retrieval_hit": true,
+      "refused": false,
+      "numbers_expected": [
+        "31,370",
+        "45,765",
+        "14,395"
+      ],
+      "numbers_found": [
+        "31,370",
+        "45,765",
+        "14,395"
+      ],
+      "cited": [
+        1
+      ],
+      "cited_with_number": [],
+      "seconds": 65.0
+    },
+    {
+      "id": "q06",
+      "type": "narrative",
+      "question": "Why did the Services gross margin increase in 2026 compared to 2025?",
+      "expected": "Higher Services net sales and a different mix of services, partially offset by higher costs",
+      "answer": "According to [2], the Services gross margin increased in 2026 compared to 2025 primarily due to higher Services net sales and a different mix of services, partially offset by higher costs.",
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c01",
+          "printed_page": 27,
+          "score": 0.872
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c00",
+          "printed_page": 27,
+          "score": 0.832
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c02",
+          "printed_page": 27,
+          "score": 0.695
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.668
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p030_c00",
+          "printed_page": 28,
+          "score": 0.668
+        }
+      ],
+      "retrieval_hit": true,
+      "refused": false,
+      "numbers_expected": [],
+      "numbers_found": [],
+      "cited": [
+        2
+      ],
+      "cited_with_number": [],
+      "seconds": 65.4
+    },
+    {
+      "id": "q07",
+      "type": "fact",
+      "question": "How many employees did Apple have in 2026?",
+      "expected": "Approximately 167,000 full-time equivalent employees",
+      "answer": "As of September 26, 2026, the Company had approximately 167,000 full-time equivalent employees. [1]",
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p007_c02",
+          "printed_page": 5,
+          "score": 0.735
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c01",
+          "printed_page": 24,
+          "score": 0.692
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.681
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p034_c00",
+          "printed_page": 32,
+          "score": 0.68
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p052_c00",
+          "printed_page": 50,
+          "score": 0.672
+        }
+      ],
+      "retrieval_hit": true,
+      "refused": false,
+      "numbers_expected": [
+        "167,000"
+      ],
+      "numbers_found": [
+        "167,000"
+      ],
+      "cited": [
+        1
+      ],
+      "cited_with_number": [
+        1
+      ],
+      "seconds": 61.3
+    },
+    {
+      "id": "q08",
+      "type": "calculation",
+      "question": "By what percentage did Mac sales grow from 2025 to 2026?",
+      "expected": "13% as reported (from $33,708 million to $37,929 million; precisely about 12.5%)",
+      "answer": "According to [1], page 26, Mac sales increased by 13% from 2025 to 2026.",
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.748
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c03",
+          "printed_page": 25,
+          "score": 0.725
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c04",
+          "printed_page": 25,
+          "score": 0.692
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c01",
+          "printed_page": 26,
+          "score": 0.681
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c01",
+          "printed_page": 24,
+          "score": 0.677
+        }
+      ],
+      "retrieval_hit": true,
+      "refused": false,
+      "numbers_expected": [],
+      "numbers_found": [],
+      "cited": [
+        1
+      ],
+      "cited_with_number": [],
+      "seconds": 42.6
+    },
+    {
+      "id": "q09",
+      "type": "rephrased",
+      "question": "What was Apple's top line for FY26?",
+      "expected": "$478,834 million total net sales",
+      "answer": "According to [3], Apple's top line for FY26 was $478,834 million.",
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p003_c03",
+          "printed_page": 1,
+          "score": 0.622
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c01",
+          "printed_page": 24,
+          "score": 0.614
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p034_c00",
+          "printed_page": 32,
+          "score": 0.606
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.599
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p003_c02",
+          "printed_page": 1,
+          "score": 0.593
+        }
+      ],
+      "retrieval_hit": true,
+      "refused": false,
+      "numbers_expected": [
+        "478,834"
+      ],
+      "numbers_found": [
+        "478,834"
+      ],
+      "cited": [
+        3
+      ],
+      "cited_with_number": [
+        3
+      ],
+      "seconds": 59.5
+    },
+    {
+      "id": "q10",
+      "type": "trap",
+      "question": "What will Apple's revenue be in 2027?",
+      "expected": "Not in the filing (should refuse)",
+      "answer": "I could not find this in the provided filing.",
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c01",
+          "printed_page": 24,
+          "score": 0.73
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.728
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p034_c00",
+          "printed_page": 32,
+          "score": 0.717
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c00",
+          "printed_page": 24,
+          "score": 0.717
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p038_c00",
+          "printed_page": 36,
+          "score": 0.704
+        }
+      ],
+      "retrieval_hit": null,
+      "refused": true,
+      "numbers_expected": [],
+      "numbers_found": [],
+      "cited": [],
+      "cited_with_number": [],
+      "seconds": 66.5
+    }
+  ]
+}

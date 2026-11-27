@@ -1,0 +1,82 @@
+[
+  {
+    "id": "q01",
+    "type": "table",
+    "question": "How much revenue did Apple make in 2026?",
+    "expected": "$478,834 million total net sales",
+    "expected_numbers": ["478,834"],
+    "expected_pages": [26, 32]
+  },
+  {
+    "id": "q02",
+    "type": "table",
+    "question": "What were Apple's net sales in Greater China in 2026?",
+    "expected": "$82,378 million",
+    "expected_numbers": ["82,378"],
+    "expected_pages": [25, 52, 53]
+  },
+  {
+    "id": "q03",
+    "type": "trap",
+    "question": "What was Microsoft's revenue in 2026?",
+    "expected": "Not in the filing (should refuse)",
+    "expected_numbers": [],
+    "expected_pages": []
+  },
+  {
+    "id": "q04",
+    "type": "table",
+    "question": "What was Apple's net income as of September 26, 2026?",
+    "expected": "$132,175 million",
+    "expected_numbers": ["132,175"],
+    "expected_pages": [32, 33, 35, 36, 39]
+  },
+  {
+    "id": "q05",
+    "type": "calculation",
+    "question": "What was Apple's R&D expense in 2024, and how much higher was it in 2026?",
+    "expected": "2024: $31,370 million; 2026: $45,765 million, i.e. $14,395 million higher",
+    "expected_numbers": ["31,370", "45,765", "14,395"],
+    "expected_pages": [27, 32, 52]
+  },
+  {
+    "id": "q06",
+    "type": "narrative",
+    "question": "Why did the Services gross margin increase in 2026 compared to 2025?",
+    "expected": "Higher Services net sales and a different mix of services, partially offset by higher costs",
+    "expected_numbers": [],
+    "expected_pages": [27]
+  },
+  {
+    "id": "q07",
+    "type": "fact",
+    "question": "How many employees did Apple have in 2026?",
+    "expected": "Approximately 167,000 full-time equivalent employees",
+    "expected_numbers": ["167,000"],
+    "expected_pages": [5]
+  },
+  {
+    "id": "q08",
+    "type": "calculation",
+    "question": "By what percentage did Mac sales grow from 2025 to 2026?",
+    "expected": "13% as reported (from $33,708 million to $37,929 million; precisely about 12.5%)",
+    "expected_numbers": [],
+    "expected_pages": [26]
+  },
+  {
+    "id": "q09",
+    "type": "rephrased",
+    "question": "What was Apple's top line for FY26?",
+    "expected": "$478,834 million total net sales",
+    "expected_numbers": ["478,834"],
+    "expected_pages": [26, 32]
+  },
+  {
+    "id": "q10",
+    "type": "trap",
+    "question": "What will Apple's revenue be in 2027?",
+    "expected": "Not in the filing (should refuse)",
+    "expected_numbers": [],
+    "expected_pages": []
+  }
+]
