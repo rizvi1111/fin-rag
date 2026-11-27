@@ -1,0 +1,2 @@
+timestamp,mode,golden,k,depth,embed_model,note,n,hit,cov_k,all_k,cov_10,cov_depth,mrr,avg_retrieval_s
+20261127_1611,retrieval,v1,5,20,BAAI/bge-small-en-v1.5,"baseline: bge-small, 1000/150 chunks, no rerank",21,0.905,0.881,0.857,1.0,1.0,0.724,0.081

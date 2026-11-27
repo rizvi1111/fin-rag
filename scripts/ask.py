@@ -41,16 +41,26 @@ def page_label(printed_page: int | None) -> str:
     return f"page {printed_page}" if printed_page is not None else "unnumbered page (cover/contents)"
 
 
-def retrieve(question: str, k: int) -> list:
+def load_retriever() -> tuple[SentenceTransformer, QdrantClient]:
+    """Load the embedding model and open Qdrant ONCE; reuse for many questions."""
+    return SentenceTransformer(EMBED_MODEL), QdrantClient(path=QDRANT_PATH)
+
+
+def retrieve_with(model: SentenceTransformer, client: QdrantClient, question: str, k: int) -> list:
     """Step 1 - RETRIEVE: embed the question and get the top-k chunks from Qdrant."""
-    model = SentenceTransformer(EMBED_MODEL)
     query_vector = model.encode(QUERY_INSTRUCTION + question, normalize_embeddings=True)
-    client = QdrantClient(path=QDRANT_PATH)
-    points = client.query_points(
+    return client.query_points(
         collection_name=COLLECTION, query=query_vector.tolist(), limit=k, with_payload=True
     ).points
-    client.close()
-    return points
+
+
+def retrieve(question: str, k: int) -> list:
+    """One-off retrieval (ask.py): load, retrieve, close."""
+    model, client = load_retriever()
+    try:
+        return retrieve_with(model, client, question, k)
+    finally:
+        client.close()
 
 
 def build_user_message(question: str, points: list) -> str:
