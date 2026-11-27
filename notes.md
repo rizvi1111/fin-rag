@@ -463,6 +463,8 @@ company name. Rather than patching them ad hoc, I built a golden set to measure 
 so each fix like reranking or contextual headers had to beat a baseline."
 
 
+---
+
 # Chapter 6 — Retrieve + generate: the first cited answer
 
 ## Key ideas
@@ -477,7 +479,7 @@ so each fix like reranking or contextual headers had to beat a baseline."
 - temperature 0 = most likely word every time → repeatable answers (needed for facts + evals).
 - num_ctx = context window (prompt + answer tokens). Older Ollama default 2,048; our prompts were
   ~1,100–1,800 tokens. Overflow is SILENTLY dropped from the start → set num_ctx 4096 explicitly.
-- On CPU, reading the prompt dominates latency (1,783 tokens → 85s; answer took ~5s).
+- On CPU, reading the prompt dominates latency (1,783 tokens → 85s; the answer took ~5s).
   More chunks (k) = more chance of the answer but slower answers → a trade-off to measure.
 
 ## Why RAG: the model alone
@@ -497,12 +499,10 @@ so each fix like reranking or contextual headers had to beat a baseline."
 - Verified citations by searching which chunks contain "82,378": p027_c03, p054_c02, p055_c00,
   NOT p027_c04. Small models cite the most topic-relevant source, not the one holding the fact.
 - [1] and [3] were on the same printed page, so the page was right BY LUCK.
-- Cheap automatic check for Phase 2: does the cited chunk contain the number in the answer?
-- Rephrasing the China question in the document's words ("net sales in Greater China in 2026")
-  pulled p.55 into the top 5 → query wording affects retrieval.
+- Rephrasing in the document's words ("net sales in Greater China in 2026") pulled p.55 into the
+  top 5 → query wording affects retrieval.
 - Microsoft trap: retrieval ALWAYS returns k results (Apple chunks at 0.685, same as real hits),
   so a score threshold can't detect "no answer". The LLM's refusal rule is the safety net.
-- Also seen: "Services (1)" row split by a footnote marker (same table flaw as "China (1)").
 
 ## Questions I asked
 **Q: Have we connected Ollama to our solution?**
@@ -519,8 +519,17 @@ A: No, pure dense vector search, top-5 by cosine. Two different Phase 3 techniqu
 - Typical pipeline: BM25 + dense → RRF → top 20 → cross-encoder → top 5 → LLM.
 Baseline first (Phase 2), then add one at a time and measure.
 
+**Q: (check) Why can't we just ignore chunks scoring below 0.7?**
+A: Scores are relative and model-specific; the Microsoft trap's irrelevant chunks scored 0.685,
+the same range as real hits. A fixed threshold would drop good chunks or keep bad ones.
+
+**Q: (check) Why is a correct answer with a wrong citation still a problem?**
+A: The user checks the cited source, doesn't find the number, and stops trusting the system.
+In finance, an unverifiable number is nearly as bad as a wrong one.
+
 ## Gotchas
-- Ollama must be running (tray icon); ask.py prints a friendly error if not.
+- Ollama must be running (tray icon, or `ollama serve`). Check: `Invoke-RestMethod http://localhost:11434`
+  → "Ollama is running". ask.py/smoke_test.py print a friendly error if not.
 - The first call is slower (model load).
 - Answer correctness ≠ citation faithfulness. Measure both.
 
@@ -536,3 +545,125 @@ looking scores, so a similarity threshold couldn't catch it, but the prompt's re
 I also verified citations rather than trusting them, and found a case where the answer was correct
 but cited the wrong chunk. That's why my evals score answer correctness and citation faithfulness
 separately."
+
+---
+
+# Chapter 7 — Smoke test: 10 questions, auto-checked
+
+## Key ideas
+- Smoke test = a quick, wide "does it basically work?" check. NOT proof of accuracy.
+  Its 10 questions are the seed of Phase 2's golden set.
+- Two kinds of work:
+  1. Building the answer key (ground truth): MANUAL, done ONCE per question, reused forever.
+  2. Grading each run: mostly AUTOMATIC (script), manual only for narrative/rounded answers.
+- Question mix matters: table, narrative, fact, calculation, rephrased, trap. Each type fails differently.
+- evals/smoke_questions.json is committed (test data = project asset); run outputs go to data/runs/ (gitignored).
+
+## How I built the answer key (the manual part)
+For each question:
+1. Search a TERM in the parsed pages to find candidate pages:
+   Get-Content data\parsed\AAPL\*.jsonl -Encoding UTF8 | ConvertFrom-Json | Where-Object { $_.text -match "Net income" } | Select-Object page, printed_page
+2. Read the actual row/sentence (columns go newest → oldest: 2026 | 2025 | 2024):
+   $p.text -split "`n" | Select-String "Net income"   → Net income | $ | 132,175 | $ | 112,010 | $ | 93,736
+3. Search the exact NUMBER to find EVERY page holding the answer → expected_pages:
+   ... Where-Object { $_.text -match "132,175" } ...
+Fields: question, type, expected (words, for my eyes), expected_numbers (for auto checks; listed
+explicitly so years like "2024" don't cause false matches), expected_pages.
+
+Lessons while building it:
+- "employees" matched 15 lines on 10 pages; only one had the answer (the same problem retrieval faces).
+- Mac growth "13%" in the table is rounded; precisely 12.5% → calculation answers need a human eye.
+- Some answers appear on 5 pages (net income), others on 1 (employees) → retrieval difficulty varies.
+- p054_c03 has R&D (34,550) = the 2025 figure but NO year in the chunk → year-less table risk.
+- Ambiguous questions can't be graded ("how much did it change in 2026" → vs which year?).
+
+## How smoke_test.py works
+- Loads questions; loads bge-small + opens Qdrant ONCE; reuses build_user_message/generate/page_label
+  from ask.py (one source of truth).
+- Per question: retrieve → augment → generate → auto checks → print report.
+- Auto checks: retrieval hit@5 (any retrieved printed_page in expected_pages); expected numbers in
+  the answer; every cited [n] chunk contains an expected number (faithfulness); refusal phrase
+  (traps must refuse, real questions must not).
+- Saves the run (settings + all results) to data/runs/smoke_<date>.json = simplest experiment tracking.
+
+## Results (run smoke_20261127_1449)
+- Retrieval hit@5 8/8 · traps refused 2/2 · real questions refused 0/8 · numbers in answer 6/6 ·
+  citations containing a number 4/6 · avg 63.5s/question. Manual: q06 ✅, q08 ✅ → 10/10 answers correct.
+- q02: same citation error as step 6 (repeatable thanks to temperature 0).
+- q05: computed $14,395M correctly, but cited [1] (a p.27 chunk) with NONE of the numbers.
+- q07: the single-page answer (p.5) retrieved at #1.
+- q09: "top line for FY26" (words not in the filing) still worked.
+- q10: didn't extrapolate a 2027 forecast from the revenue chunks it saw.
+
+## The key finding: page-level hit is too generous
+q05 showed "Hit ✓" because a chunk FROM page 27 was retrieved, but not the chunk containing the
+numbers. A page has several chunks. → Phase 2: score retrieval at CHUNK level
+("was a chunk containing the expected number retrieved?").
+
+## Questions I asked
+**Q: Is this me learning about evals?**
+A: Yes, the informal version. Phase 2 = golden set (20–30 Qs), eval script with retrieval metrics
+(hit rate, recall@k, MRR) + answer checks (correctness, faithfulness, refusals, latency), experiment
+tracking, baseline scores to beat.
+
+**Q: Will we check everything manually?**
+A: No. Building the answer key is manual and done once. Grading runs is automatic except narrative and
+rounded calculation answers. Later: an LLM judge (stronger model) for narrative answers, and test-set
+generation tools to draft questions, always human-checked.
+
+**Q: (check) Why can a page-level check be fooled?**
+A: A page is split into several chunks, so retrieving ANY chunk from the right page passes the check,
+even if it's not the chunk that contains the answer. (Librarian hands you the right page, folded so
+you only see the wrong paragraph.)
+
+**Q: (check) Why isn't 10/10 evidence that the system is accurate?**
+A: 10 questions written by someone who knows the document, avoiding the known weak spots, and graded
+with a generous page-level check is too small and too easy a sample. It proves the pipeline WORKS,
+not how ACCURATE it is. (Driving test on an empty car park.)
+
+## Gotchas
+- Validate JSON before running: uv run python -m json.tool evals\smoke_questions.json
+- JSON: double quotes, no trailing comma, numbers unquoted.
+- "cannot reach Ollama" → start Ollama first.
+- ~10–12 min per smoke run on CPU.
+
+## Commands I used
+uv run python -m json.tool evals\smoke_questions.json
+uv run python scripts/smoke_test.py [--k 5] [--llm llama3.2:3b]
+
+## Interview version
+"Before trusting any metric, I built a small answer key by hand and an automated smoke test with
+retrieval, number, citation and refusal checks. It scored 10/10 on answers and refused both traps,
+but I treated that as 'the pipeline works', not 'it's accurate': ten questions I wrote myself are too
+small and too easy. The run also exposed that my page-level retrieval metric was too generous; one
+'hit' was the right page but the wrong chunk. So my real eval scores retrieval at chunk level."
+
+---
+
+# Phase 1 wrap-up — Walking skeleton ✅
+
+## What exists now
+EDGAR download (provenance) → HTML parser (hidden XBRL removal, block-aware text, printed pages) →
+page-bounded chunking (≤1,000 chars, overlap, natural breaks) → bge-small embeddings in Qdrant
+(local, idempotent) → semantic search → llama3.2:3b via Ollama with numbered, cited sources →
+automated smoke test. Fully local, CPU-only, no paid APIs.
+
+## Scripts
+download_10k.py → parse_10k.py → chunk_pages.py → build_index.py → search.py / ask.py → smoke_test.py
+(plus embedding_demo.py and check_tokens.py for learning/verification)
+
+## Known weaknesses (the Phase 3 backlog)
+- Tables: header rows (years) separate from data rows; footnote markers split rows ("China (1)",
+  "Services (1)"); multi-line header cells ("Greater / China"); year-less chunks (p054_c03).
+- Chunks lack company/year context (p.55 never says "Apple") → contextual headers.
+- Keyword magnet (table of contents) and semantic drift (product list) → reranking / hybrid search.
+- Citation faithfulness errors (q02, q05) → stricter prompt, reranking, verification.
+- Re-embedding unchanged chunks; footer regex tuned to Apple; scripts not yet in src/fin_rag/.
+
+## Interview version (Phase 1 overall)
+"I built a fully local RAG pipeline over Apple's FY2026 10-K: EDGAR ingestion with provenance, an
+HTML parser that handles inline XBRL and recovers printed page numbers, page-bounded chunking sized
+against the embedding model's token limit, bge-small embeddings in Qdrant, and a 3B Llama model via
+Ollama that answers only from numbered sources. A smoke test with automatic checks got all 10 answers
+right, refused both trap questions, and exposed two citation-faithfulness errors. It also showed my
+page-level retrieval metric was too generous, which is why my Phase 2 evals score retrieval at chunk level."

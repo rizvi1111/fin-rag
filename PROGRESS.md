@@ -46,6 +46,22 @@
 - No section detection (Item 1A / 7 / 8)
 - Footer regex tuned to Apple
 
+## Phase 1 · Step 4 — Naive chunking ✅ (2026-11-21)
+**Done**
+- scripts/chunk_pages.py: per-page chunks, ≤1,000 chars, ~150 overlap, cuts at line/word boundaries
+- Output: data/chunks/AAPL/AAPL_10-K_2026-09-26.jsonl (318 chunks, avg 832 chars)
+- Stable chunk IDs: <doc_id>_p<page>_c<index>
+
+**Decisions**
+- Option B (chunks never cross pages): exact citations; cost = cross-page content split
+- Natural break points over exact cuts: intact words/rows over uniform size (v1 cut "mix" → "mi")
+- Keep small chunks (investigated: mostly complete sections/tables)
+
+**Open questions / TODO**
+- Table header rows can be orphaned at chunk boundaries (p046_c03) → Phase 3
+
+
+
 ## Phase 1 · Step 5 — Embed + index ✅ (2026-11-22)
 **Done**
 - bge-small-en-v1.5 via sentence-transformers; Qdrant local mode (data/qdrant), collection fin_rag_chunks
@@ -78,3 +94,24 @@
 - Citation faithfulness errors (Q2) → automatic "cited chunk contains the number" check in Phase 2
 - k vs latency trade-off → measure
 - TOC keyword magnet still ranks #1 for section questions
+
+## Phase 1 · Step 7 — Smoke test ✅ (2026-11-27)
+**Done**
+- evals/smoke_questions.json: 10 questions (table, narrative, fact, calculation, rephrased, 2 traps)
+  with expected answers, expected_numbers, expected_pages
+- scripts/smoke_test.py: runs all questions, auto-checks retrieval hit, numbers, citations, refusals;
+  saves runs to data/runs/
+- Run smoke_20261127_1449: hit@5 8/8, traps 2/2, wrong refusals 0/8, numbers 6/6,
+  faithful citations 4/6, avg 63.5s; manual q06/q08 ✅ → 10/10 answers correct
+
+**Key findings**
+- Page-level hit is too generous (q05: right page, wrong chunk) → score retrieval at chunk level in Phase 2
+- 10/10 = "pipeline works", not "accurate" (small, easy sample; known weak spots untested)
+- Citation errors repeat (q02, q05): model cites the topic-relevant chunk, not the one with the number
+
+# ✅ PHASE 1 COMPLETE — ask a question, get a cited answer
+
+**Next: Phase 2 (baseline measurement)**
+- Step 8: golden set v1 (20–30 Qs, deliberately include known weak spots; FinanceBench sample is CC BY-NC 4.0)
+- Step 9: eval script v1 (chunk-level hit/recall@k/MRR, numbers, faithfulness, refusals, latency, run log)
+- Step 10: record baseline scores
