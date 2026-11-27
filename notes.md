@@ -783,3 +783,104 @@ document, and I derive the expected chunks with a script using boundary-aware nu
 the key stays valid when chunking changes. Building it by hand surfaced problems an LLM generator
 would have hidden, like the table of contents counting as evidence, or buybacks having three correct
 figures depending on the statement. Next I'd scale it with LLM-drafted questions plus human review."
+
+---
+
+# Chapter 9 — Eval script + baseline: measuring before improving
+
+## Key ideas
+- An eval script turns the golden set into numbers you can compare across runs. Every Phase 3 change
+  must beat the baseline on the same questions, settings recorded alongside.
+- Two layers, scored separately:
+  - Retrieval (did the right chunks reach the LLM?): hit, evidence coverage@k (MAIN), all@k, MRR
+  - Answer (did the LLM use them correctly?): correct, correct+cited, citation support, refusals, hedging
+- Evidence coverage@k = share of evidence items in the top k, using each item's BEST rank across chunks
+  (so duplicated overlap chunks don't penalise; g005 with one of two numbers = 0.5).
+- MRR = 1 / rank of the first relevant chunk (#1 = 1.0, #2 = 0.5, #10 = 0.1).
+- Diagnostic depth: retrieve 20, report @5. Evidence at rank 6–20 = a RANKING problem (reranker);
+  not in top 20 = a RECALL problem (chunking, contextual headers, hybrid search).
+- Store raw outputs once, grade many times: --rescore re-grades saved answers with the current key.
+  Generation is expensive (36 min); grading is cheap (seconds). Production eval tools work this way.
+- Correct ≠ verifiable: 16/21 correct, but only 11/21 correct AND citing a source that contains the number.
+
+## How the evaluator evolved (iteration story)
+**v1: retrieval-only mode**
+- Found first: ask.retrieve() reloaded the model and reopened Qdrant on every call, and smoke_test had
+  its own copy of retrieval → split into load_retriever() + retrieve_with(), one code path for everything.
+- Baseline: cov@5 0.88, MRR 0.72, cov@10 1.00 → nothing missing; the misses are ranking problems.
+- Looked at WHAT outranked the right chunk instead of guessing:
+  - g016: #1 human-capital chunk ("staff" ≈ employees), #2 table of contents, #3–8 SEC boilerplate;
+    the real chunk (#10) is "Item 1B ... None." buried in a cybersecurity chunk → mixed-topic chunk
+  - g020: income statement (dollars, not %) #1, launch list #2; exact phrase "Total gross margin
+    percentage | 48.8" at #10 → number-heavy table chunks embed poorly → hybrid BM25 would match it
+- Surprise: split_row / yearless_table / ambiguous_label = 1.00 retrieval. They don't stop FINDING the
+  chunk; they may stop the model READING it correctly → only visible in full mode.
+
+**v2: full mode (LLM + answer checks), tested on 4 questions first**
+- Automatically caught the g005 citation error I'd found by hand in the smoke test → the check agrees with
+  my manual finding = evidence it works.
+- g016: model copied the TOC line ("Item 1B. Unresolved Staff Comments, page 20") — neither an answer
+  nor a refusal. Exposed a gap: no automatic correctness for questions without expected_numbers.
+
+**Full baseline run exposed bugs in the EVALUATOR, not just the pipeline**
+- g021 nums=0 but correct: expected_numbers included 133,050, which the question never asks for → key error.
+- g022 counted as "refused": it answered (wrongly), hedged, then ended with the refusal phrase.
+- g020 cite=0 but sensible: it CALCULATED 48.8% from cited inputs; the check only accepts "48.8".
+- Latency drifted 50s → 199s over the run (a short refusal took 199s) → CPU heat or competing processes;
+  latency on this machine is noisy.
+
+**v3: rescore + refusal classes + manual grades**
+- --rescore re-grades the saved run (no LLM); manual_grades.json holds my ✅/❌ per run.
+- correct = manual grade, else numbers_ok, refused real question = 0; correct_cited = correct AND all
+  citations supported.
+- Computed the expected scores BY HAND first (0.80 / 0.52 / only g024 wrong refusal); the script matched
+  exactly → both are right. If they'd disagreed, one had a bug.
+- Crash appending runs.csv: an old header with fewer columns → extra values under key None → made
+  append_csv drop misaligned values, rebuilt the log clean.
+
+## Baseline results (what failed and why)
+| Cause | Questions | Fix to test in Phase 3 |
+|---|---|---|
+| Ranking | g016 (#10), g020 (#10), g018 half (#7) | reranking; hybrid BM25+RRF; section-aware chunks |
+| Generation: wording | g023 (operating vs net income), g024 (refused "inventing" = R&D) | stronger model / prompt / query rewriting |
+| Citation | g002, g005, g013 wrong chunk; g012 none; g020 derived | citation prompt, rerank, post-hoc verification |
+| Units | g022 "296,699 shares" (thousands) | table-aware context (units in chunk) |
+| TOC copying | g016 | section-aware chunking, drop/penalise TOC |
+
+## Questions I asked
+**Q: (check) g002's evidence at rank 8: Hit@5 = 0, MRR?**
+A: 1/8 = 0.125 (MRR over depth 20), cov@10 = 1.0 → found but ranked low → reranking.
+
+**Q: (check) cov@10 = 1.00, so why not set k=10?**
+A: On CPU, prompt reading dominates (~60s at k=5 → ~2× at k=10); small models use the middle of long
+contexts poorly ("Lost in the Middle"); 5 extra mostly-irrelevant chunks = more wrong-citation chances.
+Bigger k improves the retrieval number while risking answers; better ranking improves both. Measurable later with --k 10.
+
+**Q: (check) Why is correct-but-wrongly-cited still a failure?**
+A: The user checks the source, doesn't find the number, stops trusting the system. In finance an
+unverifiable number is nearly as bad as a wrong one → correct_cited is the number that matters.
+
+## Gotchas
+- Qdrant local mode = one process; close ask.py/search.py before running evals.
+- Truncated console output hides failures: g022 looked like a refusal until I printed the full answer.
+- Evaluators have bugs too: read failing cases before trusting a score.
+- runs.csv columns change as metrics are added → append_csv merges headers; old misaligned rows dropped.
+- --rescore is only valid while chunks are unchanged (chunk text looked up by ID).
+- Create small files from Python, not `echo > file` (UTF-16 in PowerShell 5.1).
+
+## Commands I used
+uv run python scripts/evaluate.py [--k 5] [--depth 20] [--note "..."]                (retrieval, seconds)
+uv run python scripts/evaluate.py --mode full [--ids g001 g005] [--note "..."]       (~86s/question)
+uv run python scripts/evaluate.py --rescore data\runs\eval_full_<stamp>.json [--note "..."]
+$r = Get-Content data\runs\<run>.json -Raw -Encoding UTF8 | ConvertFrom-Json
+$r.results | Where-Object { $_.id -in "g016","g020" } | ForEach-Object { $_.retrieved | Select-Object -First 10 | Format-Table rank, chunk_id, printed_page, score }
+
+## Interview version
+"Before improving anything I built an eval harness that scores retrieval and generation separately.
+Retrieval uses evidence coverage at chunk level, and I retrieve to depth 20 so I can tell ranking
+problems from recall problems. The baseline: 88% of evidence reached the model and everything was in
+the top 10, so the misses were ranking issues, each with a diagnosed cause: a table-of-contents
+magnet, a mixed-topic chunk, a table that embeds poorly. On answers, 76% were correct but only 52% were
+correct AND cited a source that actually contains the number, and that gap is what Phase 3 targets.
+I also found bugs in my own evaluator, like an over-strict answer key and a hedged answer counted as a
+refusal, so I store raw outputs and re-score them, and I validated the scorer against a hand calculation."

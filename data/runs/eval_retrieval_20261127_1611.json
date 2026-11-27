@@ -1,0 +1,3093 @@
+{
+  "settings": {
+    "mode": "retrieval",
+    "golden": "v1",
+    "k": 5,
+    "depth": 20,
+    "embed_model": "BAAI/bge-small-en-v1.5",
+    "note": "baseline: bge-small, 1000/150 chunks, no rerank"
+  },
+  "summary": {
+    "overall": {
+      "n": 21,
+      "hit": 0.9047619047619048,
+      "cov_k": 0.8809523809523809,
+      "all_k": 0.8571428571428571,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 0.7238095238095238
+    },
+    "type:table": {
+      "n": 9,
+      "hit": 0.8888888888888888,
+      "cov_k": 0.8888888888888888,
+      "all_k": 0.8888888888888888,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 0.7148148148148148
+    },
+    "weak:split_row": {
+      "n": 4,
+      "hit": 1.0,
+      "cov_k": 1.0,
+      "all_k": 1.0,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 0.7083333333333334
+    },
+    "type:calculation": {
+      "n": 3,
+      "hit": 1.0,
+      "cov_k": 1.0,
+      "all_k": 1.0,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 0.7777777777777778
+    },
+    "weak:multi_number": {
+      "n": 3,
+      "hit": 1.0,
+      "cov_k": 1.0,
+      "all_k": 1.0,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 0.7777777777777778
+    },
+    "type:narrative": {
+      "n": 3,
+      "hit": 1.0,
+      "cov_k": 0.8333333333333334,
+      "all_k": 0.6666666666666666,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 1.0
+    },
+    "type:fact": {
+      "n": 3,
+      "hit": 0.6666666666666666,
+      "cov_k": 0.6666666666666666,
+      "all_k": 0.6666666666666666,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 0.7000000000000001
+    },
+    "type:rephrased": {
+      "n": 3,
+      "hit": 1.0,
+      "cov_k": 1.0,
+      "all_k": 1.0,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 0.4444444444444444
+    },
+    "weak:yearless_table": {
+      "n": 2,
+      "hit": 1.0,
+      "cov_k": 1.0,
+      "all_k": 1.0,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 1.0
+    },
+    "weak:split_header": {
+      "n": 1,
+      "hit": 1.0,
+      "cov_k": 1.0,
+      "all_k": 1.0,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 0.3333333333333333
+    },
+    "weak:ambiguous_label": {
+      "n": 1,
+      "hit": 1.0,
+      "cov_k": 1.0,
+      "all_k": 1.0,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 1.0
+    },
+    "weak:toc_magnet": {
+      "n": 2,
+      "hit": 0.5,
+      "cov_k": 0.5,
+      "all_k": 0.5,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 0.55
+    },
+    "weak:conflicting_figures": {
+      "n": 1,
+      "hit": 1.0,
+      "cov_k": 1.0,
+      "all_k": 1.0,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 1.0
+    },
+    "weak:cross_page": {
+      "n": 1,
+      "hit": 1.0,
+      "cov_k": 0.5,
+      "all_k": 0.0,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 1.0
+    }
+  },
+  "results": [
+    {
+      "id": "g001",
+      "type": "table",
+      "weak_spot": [],
+      "question": "How much revenue did Apple make in 2026?",
+      "seconds": 0.998,
+      "first_rank": 1,
+      "item_ranks": {
+        "478,834": 1
+      },
+      "hit": 1,
+      "cov_k": 1.0,
+      "all_k": 1,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 1.0,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.743
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p034_c00",
+          "printed_page": 32,
+          "score": 0.7286
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c01",
+          "printed_page": 24,
+          "score": 0.715
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c03",
+          "printed_page": 25,
+          "score": 0.7033
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p038_c00",
+          "printed_page": 36,
+          "score": 0.701
+        },
+        {
+          "rank": 6,
+          "chunk_id": "AAPL_10-K_2026-09-26_p041_c01",
+          "printed_page": 39,
+          "score": 0.6839
+        },
+        {
+          "rank": 7,
+          "chunk_id": "AAPL_10-K_2026-09-26_p054_c02",
+          "printed_page": 52,
+          "score": 0.6821
+        },
+        {
+          "rank": 8,
+          "chunk_id": "AAPL_10-K_2026-09-26_p035_c00",
+          "printed_page": 33,
+          "score": 0.6744
+        },
+        {
+          "rank": 9,
+          "chunk_id": "AAPL_10-K_2026-09-26_p049_c00",
+          "printed_page": 47,
+          "score": 0.6725
+        },
+        {
+          "rank": 10,
+          "chunk_id": "AAPL_10-K_2026-09-26_p036_c00",
+          "printed_page": 34,
+          "score": 0.6711
+        },
+        {
+          "rank": 11,
+          "chunk_id": "AAPL_10-K_2026-09-26_p041_c00",
+          "printed_page": 39,
+          "score": 0.6606
+        },
+        {
+          "rank": 12,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c01",
+          "printed_page": 26,
+          "score": 0.6566
+        },
+        {
+          "rank": 13,
+          "chunk_id": "AAPL_10-K_2026-09-26_p056_c00",
+          "printed_page": 54,
+          "score": 0.6523
+        },
+        {
+          "rank": 14,
+          "chunk_id": "AAPL_10-K_2026-09-26_p037_c00",
+          "printed_page": 35,
+          "score": 0.652
+        },
+        {
+          "rank": 15,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c04",
+          "printed_page": 25,
+          "score": 0.6496
+        },
+        {
+          "rank": 16,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c02",
+          "printed_page": 27,
+          "score": 0.646
+        },
+        {
+          "rank": 17,
+          "chunk_id": "AAPL_10-K_2026-09-26_p007_c02",
+          "printed_page": 5,
+          "score": 0.6418
+        },
+        {
+          "rank": 18,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c00",
+          "printed_page": 24,
+          "score": 0.6415
+        },
+        {
+          "rank": 19,
+          "chunk_id": "AAPL_10-K_2026-09-26_p052_c00",
+          "printed_page": 50,
+          "score": 0.6403
+        },
+        {
+          "rank": 20,
+          "chunk_id": "AAPL_10-K_2026-09-26_p063_c01",
+          "printed_page": 61,
+          "score": 0.6352
+        }
+      ]
+    },
+    {
+      "id": "g002",
+      "type": "table",
+      "weak_spot": [
+        "split_row"
+      ],
+      "question": "What were Apple's net sales in Greater China in 2026?",
+      "seconds": 0.055,
+      "first_rank": 2,
+      "item_ranks": {
+        "82,378": 2
+      },
+      "hit": 1,
+      "cov_k": 1.0,
+      "all_k": 1,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 0.5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c04",
+          "printed_page": 25,
+          "score": 0.8093
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p054_c02",
+          "printed_page": 52,
+          "score": 0.7537
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c03",
+          "printed_page": 25,
+          "score": 0.7237
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.723
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p055_c00",
+          "printed_page": 53,
+          "score": 0.71
+        },
+        {
+          "rank": 6,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c01",
+          "printed_page": 24,
+          "score": 0.682
+        },
+        {
+          "rank": 7,
+          "chunk_id": "AAPL_10-K_2026-09-26_p041_c01",
+          "printed_page": 39,
+          "score": 0.6749
+        },
+        {
+          "rank": 8,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c01",
+          "printed_page": 26,
+          "score": 0.6641
+        },
+        {
+          "rank": 9,
+          "chunk_id": "AAPL_10-K_2026-09-26_p034_c00",
+          "printed_page": 32,
+          "score": 0.6503
+        },
+        {
+          "rank": 10,
+          "chunk_id": "AAPL_10-K_2026-09-26_p054_c03",
+          "printed_page": 52,
+          "score": 0.6424
+        },
+        {
+          "rank": 11,
+          "chunk_id": "AAPL_10-K_2026-09-26_p041_c00",
+          "printed_page": 39,
+          "score": 0.6373
+        },
+        {
+          "rank": 12,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c00",
+          "printed_page": 24,
+          "score": 0.6197
+        },
+        {
+          "rank": 13,
+          "chunk_id": "AAPL_10-K_2026-09-26_p038_c00",
+          "printed_page": 36,
+          "score": 0.612
+        },
+        {
+          "rank": 14,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c02",
+          "printed_page": 27,
+          "score": 0.6095
+        },
+        {
+          "rank": 15,
+          "chunk_id": "AAPL_10-K_2026-09-26_p035_c00",
+          "printed_page": 33,
+          "score": 0.6079
+        },
+        {
+          "rank": 16,
+          "chunk_id": "AAPL_10-K_2026-09-26_p036_c00",
+          "printed_page": 34,
+          "score": 0.5919
+        },
+        {
+          "rank": 17,
+          "chunk_id": "AAPL_10-K_2026-09-26_p008_c03",
+          "printed_page": 6,
+          "score": 0.5881
+        },
+        {
+          "rank": 18,
+          "chunk_id": "AAPL_10-K_2026-09-26_p024_c01",
+          "printed_page": 22,
+          "score": 0.579
+        },
+        {
+          "rank": 19,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c01",
+          "printed_page": 27,
+          "score": 0.5787
+        },
+        {
+          "rank": 20,
+          "chunk_id": "AAPL_10-K_2026-09-26_p004_c02",
+          "printed_page": 2,
+          "score": 0.5787
+        }
+      ]
+    },
+    {
+      "id": "g004",
+      "type": "table",
+      "weak_spot": [],
+      "question": "What was Apple's net income as of September 26, 2026?",
+      "seconds": 0.032,
+      "first_rank": 2,
+      "item_ranks": {
+        "132,175": 2
+      },
+      "hit": 1,
+      "cov_k": 1.0,
+      "all_k": 1,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 0.5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p034_c00",
+          "printed_page": 32,
+          "score": 0.7895
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p035_c00",
+          "printed_page": 33,
+          "score": 0.7685
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p038_c00",
+          "printed_page": 36,
+          "score": 0.7582
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p036_c00",
+          "printed_page": 34,
+          "score": 0.7453
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p056_c00",
+          "printed_page": 54,
+          "score": 0.7272
+        },
+        {
+          "rank": 6,
+          "chunk_id": "AAPL_10-K_2026-09-26_p037_c00",
+          "printed_page": 35,
+          "score": 0.719
+        },
+        {
+          "rank": 7,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.7179
+        },
+        {
+          "rank": 8,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c01",
+          "printed_page": 24,
+          "score": 0.7102
+        },
+        {
+          "rank": 9,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c03",
+          "printed_page": 25,
+          "score": 0.701
+        },
+        {
+          "rank": 10,
+          "chunk_id": "AAPL_10-K_2026-09-26_p025_c00",
+          "printed_page": 23,
+          "score": 0.6889
+        },
+        {
+          "rank": 11,
+          "chunk_id": "AAPL_10-K_2026-09-26_p003_c02",
+          "printed_page": 1,
+          "score": 0.6687
+        },
+        {
+          "rank": 12,
+          "chunk_id": "AAPL_10-K_2026-09-26_p041_c01",
+          "printed_page": 39,
+          "score": 0.6666
+        },
+        {
+          "rank": 13,
+          "chunk_id": "AAPL_10-K_2026-09-26_p055_c00",
+          "printed_page": 53,
+          "score": 0.6636
+        },
+        {
+          "rank": 14,
+          "chunk_id": "AAPL_10-K_2026-09-26_p049_c00",
+          "printed_page": 47,
+          "score": 0.6624
+        },
+        {
+          "rank": 15,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c01",
+          "printed_page": 26,
+          "score": 0.6592
+        },
+        {
+          "rank": 16,
+          "chunk_id": "AAPL_10-K_2026-09-26_p052_c00",
+          "printed_page": 50,
+          "score": 0.6555
+        },
+        {
+          "rank": 17,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c00",
+          "printed_page": 24,
+          "score": 0.6537
+        },
+        {
+          "rank": 18,
+          "chunk_id": "AAPL_10-K_2026-09-26_p063_c01",
+          "printed_page": 61,
+          "score": 0.65
+        },
+        {
+          "rank": 19,
+          "chunk_id": "AAPL_10-K_2026-09-26_p054_c02",
+          "printed_page": 52,
+          "score": 0.6497
+        },
+        {
+          "rank": 20,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c04",
+          "printed_page": 25,
+          "score": 0.6457
+        }
+      ]
+    },
+    {
+      "id": "g005",
+      "type": "calculation",
+      "weak_spot": [
+        "multi_number"
+      ],
+      "question": "What was Apple's R&D expense in 2024, and how much higher was it in 2026?",
+      "seconds": 0.043,
+      "first_rank": 3,
+      "item_ranks": {
+        "31,370": 3,
+        "45,765": 3
+      },
+      "hit": 1,
+      "cov_k": 1.0,
+      "all_k": 1,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 0.3333333333333333,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c02",
+          "printed_page": 27,
+          "score": 0.7188
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.7174
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p034_c00",
+          "printed_page": 32,
+          "score": 0.7004
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c01",
+          "printed_page": 24,
+          "score": 0.6937
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p038_c00",
+          "printed_page": 36,
+          "score": 0.6854
+        },
+        {
+          "rank": 6,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c00",
+          "printed_page": 24,
+          "score": 0.6662
+        },
+        {
+          "rank": 7,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c01",
+          "printed_page": 27,
+          "score": 0.6648
+        },
+        {
+          "rank": 8,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c03",
+          "printed_page": 25,
+          "score": 0.6636
+        },
+        {
+          "rank": 9,
+          "chunk_id": "AAPL_10-K_2026-09-26_p056_c00",
+          "printed_page": 54,
+          "score": 0.659
+        },
+        {
+          "rank": 10,
+          "chunk_id": "AAPL_10-K_2026-09-26_p036_c00",
+          "printed_page": 34,
+          "score": 0.6559
+        },
+        {
+          "rank": 11,
+          "chunk_id": "AAPL_10-K_2026-09-26_p035_c00",
+          "printed_page": 33,
+          "score": 0.653
+        },
+        {
+          "rank": 12,
+          "chunk_id": "AAPL_10-K_2026-09-26_p054_c02",
+          "printed_page": 52,
+          "score": 0.6472
+        },
+        {
+          "rank": 13,
+          "chunk_id": "AAPL_10-K_2026-09-26_p003_c02",
+          "printed_page": 1,
+          "score": 0.6462
+        },
+        {
+          "rank": 14,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c04",
+          "printed_page": 25,
+          "score": 0.6457
+        },
+        {
+          "rank": 15,
+          "chunk_id": "AAPL_10-K_2026-09-26_p030_c00",
+          "printed_page": 28,
+          "score": 0.6447
+        },
+        {
+          "rank": 16,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c01",
+          "printed_page": 26,
+          "score": 0.644
+        },
+        {
+          "rank": 17,
+          "chunk_id": "AAPL_10-K_2026-09-26_p048_c01",
+          "printed_page": 46,
+          "score": 0.6333
+        },
+        {
+          "rank": 18,
+          "chunk_id": "AAPL_10-K_2026-09-26_p052_c00",
+          "printed_page": 50,
+          "score": 0.6313
+        },
+        {
+          "rank": 19,
+          "chunk_id": "AAPL_10-K_2026-09-26_p054_c03",
+          "printed_page": 52,
+          "score": 0.6309
+        },
+        {
+          "rank": 20,
+          "chunk_id": "AAPL_10-K_2026-09-26_p048_c00",
+          "printed_page": 46,
+          "score": 0.6306
+        }
+      ]
+    },
+    {
+      "id": "g006",
+      "type": "narrative",
+      "weak_spot": [],
+      "question": "Why did the Services gross margin increase in 2026 compared to 2025?",
+      "seconds": 0.027,
+      "first_rank": 1,
+      "item_ranks": {
+        "different mix of services": 1
+      },
+      "hit": 1,
+      "cov_k": 1.0,
+      "all_k": 1,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 1.0,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c01",
+          "printed_page": 27,
+          "score": 0.8719
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c00",
+          "printed_page": 27,
+          "score": 0.8318
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c02",
+          "printed_page": 27,
+          "score": 0.6951
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.6682
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p030_c00",
+          "printed_page": 28,
+          "score": 0.6678
+        },
+        {
+          "rank": 6,
+          "chunk_id": "AAPL_10-K_2026-09-26_p048_c02",
+          "printed_page": 46,
+          "score": 0.6672
+        },
+        {
+          "rank": 7,
+          "chunk_id": "AAPL_10-K_2026-09-26_p041_c01",
+          "printed_page": 39,
+          "score": 0.6614
+        },
+        {
+          "rank": 8,
+          "chunk_id": "AAPL_10-K_2026-09-26_p020_c00",
+          "printed_page": 18,
+          "score": 0.6569
+        },
+        {
+          "rank": 9,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c03",
+          "printed_page": 25,
+          "score": 0.65
+        },
+        {
+          "rank": 10,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c04",
+          "printed_page": 25,
+          "score": 0.6499
+        },
+        {
+          "rank": 11,
+          "chunk_id": "AAPL_10-K_2026-09-26_p020_c03",
+          "printed_page": 18,
+          "score": 0.6496
+        },
+        {
+          "rank": 12,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c01",
+          "printed_page": 26,
+          "score": 0.6416
+        },
+        {
+          "rank": 13,
+          "chunk_id": "AAPL_10-K_2026-09-26_p032_c01",
+          "printed_page": 30,
+          "score": 0.6388
+        },
+        {
+          "rank": 14,
+          "chunk_id": "AAPL_10-K_2026-09-26_p044_c00",
+          "printed_page": 42,
+          "score": 0.6312
+        },
+        {
+          "rank": 15,
+          "chunk_id": "AAPL_10-K_2026-09-26_p020_c06",
+          "printed_page": 18,
+          "score": 0.631
+        },
+        {
+          "rank": 16,
+          "chunk_id": "AAPL_10-K_2026-09-26_p050_c01",
+          "printed_page": 48,
+          "score": 0.6293
+        },
+        {
+          "rank": 17,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c01",
+          "printed_page": 24,
+          "score": 0.6275
+        },
+        {
+          "rank": 18,
+          "chunk_id": "AAPL_10-K_2026-09-26_p049_c00",
+          "printed_page": 47,
+          "score": 0.6263
+        },
+        {
+          "rank": 19,
+          "chunk_id": "AAPL_10-K_2026-09-26_p039_c02",
+          "printed_page": 37,
+          "score": 0.6232
+        },
+        {
+          "rank": 20,
+          "chunk_id": "AAPL_10-K_2026-09-26_p020_c05",
+          "printed_page": 18,
+          "score": 0.6225
+        }
+      ]
+    },
+    {
+      "id": "g007",
+      "type": "fact",
+      "weak_spot": [],
+      "question": "How many employees did Apple have in 2026?",
+      "seconds": 0.104,
+      "first_rank": 1,
+      "item_ranks": {
+        "167,000": 1
+      },
+      "hit": 1,
+      "cov_k": 1.0,
+      "all_k": 1,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 1.0,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p007_c02",
+          "printed_page": 5,
+          "score": 0.7355
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c01",
+          "printed_page": 24,
+          "score": 0.6922
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.6809
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p034_c00",
+          "printed_page": 32,
+          "score": 0.6799
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p052_c00",
+          "printed_page": 50,
+          "score": 0.6721
+        },
+        {
+          "rank": 6,
+          "chunk_id": "AAPL_10-K_2026-09-26_p063_c01",
+          "printed_page": 61,
+          "score": 0.6631
+        },
+        {
+          "rank": 7,
+          "chunk_id": "AAPL_10-K_2026-09-26_p038_c00",
+          "printed_page": 36,
+          "score": 0.6607
+        },
+        {
+          "rank": 8,
+          "chunk_id": "AAPL_10-K_2026-09-26_p036_c00",
+          "printed_page": 34,
+          "score": 0.659
+        },
+        {
+          "rank": 9,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c03",
+          "printed_page": 25,
+          "score": 0.6469
+        },
+        {
+          "rank": 10,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c00",
+          "printed_page": 24,
+          "score": 0.6429
+        },
+        {
+          "rank": 11,
+          "chunk_id": "AAPL_10-K_2026-09-26_p056_c00",
+          "printed_page": 54,
+          "score": 0.6348
+        },
+        {
+          "rank": 12,
+          "chunk_id": "AAPL_10-K_2026-09-26_p037_c00",
+          "printed_page": 35,
+          "score": 0.634
+        },
+        {
+          "rank": 13,
+          "chunk_id": "AAPL_10-K_2026-09-26_p054_c02",
+          "printed_page": 52,
+          "score": 0.6301
+        },
+        {
+          "rank": 14,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c01",
+          "printed_page": 26,
+          "score": 0.6283
+        },
+        {
+          "rank": 15,
+          "chunk_id": "AAPL_10-K_2026-09-26_p003_c02",
+          "printed_page": 1,
+          "score": 0.621
+        },
+        {
+          "rank": 16,
+          "chunk_id": "AAPL_10-K_2026-09-26_p035_c00",
+          "printed_page": 33,
+          "score": 0.6193
+        },
+        {
+          "rank": 17,
+          "chunk_id": "AAPL_10-K_2026-09-26_p049_c00",
+          "printed_page": 47,
+          "score": 0.6101
+        },
+        {
+          "rank": 18,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c04",
+          "printed_page": 25,
+          "score": 0.6045
+        },
+        {
+          "rank": 19,
+          "chunk_id": "AAPL_10-K_2026-09-26_p001_c00",
+          "printed_page": null,
+          "score": 0.6035
+        },
+        {
+          "rank": 20,
+          "chunk_id": "AAPL_10-K_2026-09-26_p055_c00",
+          "printed_page": 53,
+          "score": 0.5988
+        }
+      ]
+    },
+    {
+      "id": "g008",
+      "type": "calculation",
+      "weak_spot": [
+        "multi_number"
+      ],
+      "question": "By what percentage did Mac sales grow from 2025 to 2026?",
+      "seconds": 0.032,
+      "first_rank": 1,
+      "item_ranks": {
+        "33,708": 1,
+        "37,929": 1
+      },
+      "hit": 1,
+      "cov_k": 1.0,
+      "all_k": 1,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 1.0,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.7478
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c03",
+          "printed_page": 25,
+          "score": 0.7251
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c04",
+          "printed_page": 25,
+          "score": 0.6924
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c01",
+          "printed_page": 26,
+          "score": 0.6815
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c01",
+          "printed_page": 24,
+          "score": 0.6768
+        },
+        {
+          "rank": 6,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c01",
+          "printed_page": 27,
+          "score": 0.6711
+        },
+        {
+          "rank": 7,
+          "chunk_id": "AAPL_10-K_2026-09-26_p055_c00",
+          "printed_page": 53,
+          "score": 0.664
+        },
+        {
+          "rank": 8,
+          "chunk_id": "AAPL_10-K_2026-09-26_p041_c01",
+          "printed_page": 39,
+          "score": 0.6609
+        },
+        {
+          "rank": 9,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c02",
+          "printed_page": 27,
+          "score": 0.6587
+        },
+        {
+          "rank": 10,
+          "chunk_id": "AAPL_10-K_2026-09-26_p054_c02",
+          "printed_page": 52,
+          "score": 0.6422
+        },
+        {
+          "rank": 11,
+          "chunk_id": "AAPL_10-K_2026-09-26_p034_c00",
+          "printed_page": 32,
+          "score": 0.6398
+        },
+        {
+          "rank": 12,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c00",
+          "printed_page": 27,
+          "score": 0.6366
+        },
+        {
+          "rank": 13,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c00",
+          "printed_page": 24,
+          "score": 0.6267
+        },
+        {
+          "rank": 14,
+          "chunk_id": "AAPL_10-K_2026-09-26_p041_c00",
+          "printed_page": 39,
+          "score": 0.625
+        },
+        {
+          "rank": 15,
+          "chunk_id": "AAPL_10-K_2026-09-26_p038_c00",
+          "printed_page": 36,
+          "score": 0.5973
+        },
+        {
+          "rank": 16,
+          "chunk_id": "AAPL_10-K_2026-09-26_p025_c00",
+          "printed_page": 23,
+          "score": 0.5946
+        },
+        {
+          "rank": 17,
+          "chunk_id": "AAPL_10-K_2026-09-26_p036_c00",
+          "printed_page": 34,
+          "score": 0.5928
+        },
+        {
+          "rank": 18,
+          "chunk_id": "AAPL_10-K_2026-09-26_p024_c01",
+          "printed_page": 22,
+          "score": 0.5881
+        },
+        {
+          "rank": 19,
+          "chunk_id": "AAPL_10-K_2026-09-26_p030_c00",
+          "printed_page": 28,
+          "score": 0.5873
+        },
+        {
+          "rank": 20,
+          "chunk_id": "AAPL_10-K_2026-09-26_p043_c00",
+          "printed_page": 41,
+          "score": 0.5802
+        }
+      ]
+    },
+    {
+      "id": "g009",
+      "type": "rephrased",
+      "weak_spot": [],
+      "question": "What was Apple's top line for FY26?",
+      "seconds": 0.033,
+      "first_rank": 3,
+      "item_ranks": {
+        "478,834": 3
+      },
+      "hit": 1,
+      "cov_k": 1.0,
+      "all_k": 1,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 0.3333333333333333,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p003_c03",
+          "printed_page": 1,
+          "score": 0.6218
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c01",
+          "printed_page": 24,
+          "score": 0.614
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p034_c00",
+          "printed_page": 32,
+          "score": 0.6061
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.5994
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p003_c02",
+          "printed_page": 1,
+          "score": 0.5928
+        },
+        {
+          "rank": 6,
+          "chunk_id": "AAPL_10-K_2026-09-26_p040_c03",
+          "printed_page": 38,
+          "score": 0.5884
+        },
+        {
+          "rank": 7,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c00",
+          "printed_page": 24,
+          "score": 0.5843
+        },
+        {
+          "rank": 8,
+          "chunk_id": "AAPL_10-K_2026-09-26_p036_c00",
+          "printed_page": 34,
+          "score": 0.5812
+        },
+        {
+          "rank": 9,
+          "chunk_id": "AAPL_10-K_2026-09-26_p038_c00",
+          "printed_page": 36,
+          "score": 0.5776
+        },
+        {
+          "rank": 10,
+          "chunk_id": "AAPL_10-K_2026-09-26_p025_c00",
+          "printed_page": 23,
+          "score": 0.5764
+        },
+        {
+          "rank": 11,
+          "chunk_id": "AAPL_10-K_2026-09-26_p004_c01",
+          "printed_page": 2,
+          "score": 0.5721
+        },
+        {
+          "rank": 12,
+          "chunk_id": "AAPL_10-K_2026-09-26_p056_c00",
+          "printed_page": 54,
+          "score": 0.5681
+        },
+        {
+          "rank": 13,
+          "chunk_id": "AAPL_10-K_2026-09-26_p004_c02",
+          "printed_page": 2,
+          "score": 0.5641
+        },
+        {
+          "rank": 14,
+          "chunk_id": "AAPL_10-K_2026-09-26_p003_c04",
+          "printed_page": 1,
+          "score": 0.5639
+        },
+        {
+          "rank": 15,
+          "chunk_id": "AAPL_10-K_2026-09-26_p007_c03",
+          "printed_page": 5,
+          "score": 0.5622
+        },
+        {
+          "rank": 16,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c01",
+          "printed_page": 26,
+          "score": 0.5618
+        },
+        {
+          "rank": 17,
+          "chunk_id": "AAPL_10-K_2026-09-26_p035_c00",
+          "printed_page": 33,
+          "score": 0.5587
+        },
+        {
+          "rank": 18,
+          "chunk_id": "AAPL_10-K_2026-09-26_p001_c00",
+          "printed_page": null,
+          "score": 0.5557
+        },
+        {
+          "rank": 19,
+          "chunk_id": "AAPL_10-K_2026-09-26_p058_c00",
+          "printed_page": 56,
+          "score": 0.5536
+        },
+        {
+          "rank": 20,
+          "chunk_id": "AAPL_10-K_2026-09-26_p052_c00",
+          "printed_page": 50,
+          "score": 0.5529
+        }
+      ]
+    },
+    {
+      "id": "g011",
+      "type": "table",
+      "weak_spot": [
+        "yearless_table"
+      ],
+      "question": "What was Apple's research and development expense in fiscal 2025?",
+      "seconds": 0.03,
+      "first_rank": 1,
+      "item_ranks": {
+        "34,550": 1
+      },
+      "hit": 1,
+      "cov_k": 1.0,
+      "all_k": 1,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 1.0,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p034_c00",
+          "printed_page": 32,
+          "score": 0.7288
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p038_c00",
+          "printed_page": 36,
+          "score": 0.7209
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c01",
+          "printed_page": 24,
+          "score": 0.7142
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c00",
+          "printed_page": 24,
+          "score": 0.6997
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.6951
+        },
+        {
+          "rank": 6,
+          "chunk_id": "AAPL_10-K_2026-09-26_p036_c00",
+          "printed_page": 34,
+          "score": 0.6931
+        },
+        {
+          "rank": 7,
+          "chunk_id": "AAPL_10-K_2026-09-26_p056_c00",
+          "printed_page": 54,
+          "score": 0.6906
+        },
+        {
+          "rank": 8,
+          "chunk_id": "AAPL_10-K_2026-09-26_p003_c02",
+          "printed_page": 1,
+          "score": 0.6794
+        },
+        {
+          "rank": 9,
+          "chunk_id": "AAPL_10-K_2026-09-26_p035_c00",
+          "printed_page": 33,
+          "score": 0.6757
+        },
+        {
+          "rank": 10,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c02",
+          "printed_page": 27,
+          "score": 0.6742
+        },
+        {
+          "rank": 11,
+          "chunk_id": "AAPL_10-K_2026-09-26_p052_c00",
+          "printed_page": 50,
+          "score": 0.6706
+        },
+        {
+          "rank": 12,
+          "chunk_id": "AAPL_10-K_2026-09-26_p054_c03",
+          "printed_page": 52,
+          "score": 0.6583
+        },
+        {
+          "rank": 13,
+          "chunk_id": "AAPL_10-K_2026-09-26_p007_c02",
+          "printed_page": 5,
+          "score": 0.6533
+        },
+        {
+          "rank": 14,
+          "chunk_id": "AAPL_10-K_2026-09-26_p063_c01",
+          "printed_page": 61,
+          "score": 0.6509
+        },
+        {
+          "rank": 15,
+          "chunk_id": "AAPL_10-K_2026-09-26_p037_c00",
+          "printed_page": 35,
+          "score": 0.6426
+        },
+        {
+          "rank": 16,
+          "chunk_id": "AAPL_10-K_2026-09-26_p045_c01",
+          "printed_page": 43,
+          "score": 0.6395
+        },
+        {
+          "rank": 17,
+          "chunk_id": "AAPL_10-K_2026-09-26_p039_c00",
+          "printed_page": 37,
+          "score": 0.6386
+        },
+        {
+          "rank": 18,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c01",
+          "printed_page": 27,
+          "score": 0.6377
+        },
+        {
+          "rank": 19,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c03",
+          "printed_page": 25,
+          "score": 0.6373
+        },
+        {
+          "rank": 20,
+          "chunk_id": "AAPL_10-K_2026-09-26_p054_c02",
+          "printed_page": 52,
+          "score": 0.6359
+        }
+      ]
+    },
+    {
+      "id": "g012",
+      "type": "table",
+      "weak_spot": [
+        "yearless_table"
+      ],
+      "question": "What was Apple's provision for income taxes in fiscal 2026?",
+      "seconds": 0.026,
+      "first_rank": 1,
+      "item_ranks": {
+        "27,062": 1
+      },
+      "hit": 1,
+      "cov_k": 1.0,
+      "all_k": 1,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 1.0,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p030_c00",
+          "printed_page": 28,
+          "score": 0.7351
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c01",
+          "printed_page": 24,
+          "score": 0.7302
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p034_c00",
+          "printed_page": 32,
+          "score": 0.728
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p052_c00",
+          "printed_page": 50,
+          "score": 0.716
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p038_c00",
+          "printed_page": 36,
+          "score": 0.7131
+        },
+        {
+          "rank": 6,
+          "chunk_id": "AAPL_10-K_2026-09-26_p035_c00",
+          "printed_page": 33,
+          "score": 0.7119
+        },
+        {
+          "rank": 7,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.7042
+        },
+        {
+          "rank": 8,
+          "chunk_id": "AAPL_10-K_2026-09-26_p049_c00",
+          "printed_page": 47,
+          "score": 0.7025
+        },
+        {
+          "rank": 9,
+          "chunk_id": "AAPL_10-K_2026-09-26_p046_c02",
+          "printed_page": 44,
+          "score": 0.7018
+        },
+        {
+          "rank": 10,
+          "chunk_id": "AAPL_10-K_2026-09-26_p047_c01",
+          "printed_page": 45,
+          "score": 0.6999
+        },
+        {
+          "rank": 11,
+          "chunk_id": "AAPL_10-K_2026-09-26_p036_c00",
+          "printed_page": 34,
+          "score": 0.6965
+        },
+        {
+          "rank": 12,
+          "chunk_id": "AAPL_10-K_2026-09-26_p063_c01",
+          "printed_page": 61,
+          "score": 0.6908
+        },
+        {
+          "rank": 13,
+          "chunk_id": "AAPL_10-K_2026-09-26_p056_c00",
+          "printed_page": 54,
+          "score": 0.6898
+        },
+        {
+          "rank": 14,
+          "chunk_id": "AAPL_10-K_2026-09-26_p047_c00",
+          "printed_page": 45,
+          "score": 0.6828
+        },
+        {
+          "rank": 15,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c00",
+          "printed_page": 24,
+          "score": 0.6766
+        },
+        {
+          "rank": 16,
+          "chunk_id": "AAPL_10-K_2026-09-26_p003_c02",
+          "printed_page": 1,
+          "score": 0.6749
+        },
+        {
+          "rank": 17,
+          "chunk_id": "AAPL_10-K_2026-09-26_p041_c01",
+          "printed_page": 39,
+          "score": 0.6697
+        },
+        {
+          "rank": 18,
+          "chunk_id": "AAPL_10-K_2026-09-26_p034_c01",
+          "printed_page": 32,
+          "score": 0.6649
+        },
+        {
+          "rank": 19,
+          "chunk_id": "AAPL_10-K_2026-09-26_p045_c02",
+          "printed_page": 43,
+          "score": 0.6541
+        },
+        {
+          "rank": 20,
+          "chunk_id": "AAPL_10-K_2026-09-26_p007_c02",
+          "printed_page": 5,
+          "score": 0.6505
+        }
+      ]
+    },
+    {
+      "id": "g013",
+      "type": "table",
+      "weak_spot": [
+        "split_row",
+        "split_header"
+      ],
+      "question": "What were Apple's net sales in China, including Hong Kong and Taiwan, in fiscal 2025?",
+      "seconds": 0.026,
+      "first_rank": 3,
+      "item_ranks": {
+        "64,377": 3
+      },
+      "hit": 1,
+      "cov_k": 1.0,
+      "all_k": 1,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 0.3333333333333333,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c04",
+          "printed_page": 25,
+          "score": 0.74
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.7338
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p055_c00",
+          "printed_page": 53,
+          "score": 0.7257
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p054_c02",
+          "printed_page": 52,
+          "score": 0.711
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c03",
+          "printed_page": 25,
+          "score": 0.6964
+        },
+        {
+          "rank": 6,
+          "chunk_id": "AAPL_10-K_2026-09-26_p041_c01",
+          "printed_page": 39,
+          "score": 0.6822
+        },
+        {
+          "rank": 7,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c01",
+          "printed_page": 26,
+          "score": 0.6619
+        },
+        {
+          "rank": 8,
+          "chunk_id": "AAPL_10-K_2026-09-26_p034_c00",
+          "printed_page": 32,
+          "score": 0.6588
+        },
+        {
+          "rank": 9,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c01",
+          "printed_page": 24,
+          "score": 0.6574
+        },
+        {
+          "rank": 10,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c00",
+          "printed_page": 24,
+          "score": 0.6393
+        },
+        {
+          "rank": 11,
+          "chunk_id": "AAPL_10-K_2026-09-26_p041_c00",
+          "printed_page": 39,
+          "score": 0.6384
+        },
+        {
+          "rank": 12,
+          "chunk_id": "AAPL_10-K_2026-09-26_p054_c03",
+          "printed_page": 52,
+          "score": 0.6331
+        },
+        {
+          "rank": 13,
+          "chunk_id": "AAPL_10-K_2026-09-26_p038_c00",
+          "printed_page": 36,
+          "score": 0.632
+        },
+        {
+          "rank": 14,
+          "chunk_id": "AAPL_10-K_2026-09-26_p036_c00",
+          "printed_page": 34,
+          "score": 0.6261
+        },
+        {
+          "rank": 15,
+          "chunk_id": "AAPL_10-K_2026-09-26_p035_c00",
+          "printed_page": 33,
+          "score": 0.6084
+        },
+        {
+          "rank": 16,
+          "chunk_id": "AAPL_10-K_2026-09-26_p003_c02",
+          "printed_page": 1,
+          "score": 0.6075
+        },
+        {
+          "rank": 17,
+          "chunk_id": "AAPL_10-K_2026-09-26_p056_c00",
+          "printed_page": 54,
+          "score": 0.6029
+        },
+        {
+          "rank": 18,
+          "chunk_id": "AAPL_10-K_2026-09-26_p049_c00",
+          "printed_page": 47,
+          "score": 0.6009
+        },
+        {
+          "rank": 19,
+          "chunk_id": "AAPL_10-K_2026-09-26_p030_c00",
+          "printed_page": 28,
+          "score": 0.5838
+        },
+        {
+          "rank": 20,
+          "chunk_id": "AAPL_10-K_2026-09-26_p007_c02",
+          "printed_page": 5,
+          "score": 0.5824
+        }
+      ]
+    },
+    {
+      "id": "g014",
+      "type": "table",
+      "weak_spot": [
+        "split_row",
+        "ambiguous_label"
+      ],
+      "question": "What were Apple's Services net sales in fiscal 2026?",
+      "seconds": 0.032,
+      "first_rank": 1,
+      "item_ranks": {
+        "123,301": 1
+      },
+      "hit": 1,
+      "cov_k": 1.0,
+      "all_k": 1,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 1.0,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.8184
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c01",
+          "printed_page": 26,
+          "score": 0.7409
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c01",
+          "printed_page": 24,
+          "score": 0.7313
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p041_c01",
+          "printed_page": 39,
+          "score": 0.7273
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p034_c00",
+          "printed_page": 32,
+          "score": 0.7265
+        },
+        {
+          "rank": 6,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c03",
+          "printed_page": 25,
+          "score": 0.7113
+        },
+        {
+          "rank": 7,
+          "chunk_id": "AAPL_10-K_2026-09-26_p041_c00",
+          "printed_page": 39,
+          "score": 0.7065
+        },
+        {
+          "rank": 8,
+          "chunk_id": "AAPL_10-K_2026-09-26_p038_c00",
+          "printed_page": 36,
+          "score": 0.68
+        },
+        {
+          "rank": 9,
+          "chunk_id": "AAPL_10-K_2026-09-26_p036_c00",
+          "printed_page": 34,
+          "score": 0.6704
+        },
+        {
+          "rank": 10,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c00",
+          "printed_page": 24,
+          "score": 0.669
+        },
+        {
+          "rank": 11,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c00",
+          "printed_page": 27,
+          "score": 0.6648
+        },
+        {
+          "rank": 12,
+          "chunk_id": "AAPL_10-K_2026-09-26_p054_c02",
+          "printed_page": 52,
+          "score": 0.6561
+        },
+        {
+          "rank": 13,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c01",
+          "printed_page": 27,
+          "score": 0.6493
+        },
+        {
+          "rank": 14,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c04",
+          "printed_page": 25,
+          "score": 0.6451
+        },
+        {
+          "rank": 15,
+          "chunk_id": "AAPL_10-K_2026-09-26_p055_c00",
+          "printed_page": 53,
+          "score": 0.6437
+        },
+        {
+          "rank": 16,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c02",
+          "printed_page": 27,
+          "score": 0.6424
+        },
+        {
+          "rank": 17,
+          "chunk_id": "AAPL_10-K_2026-09-26_p035_c00",
+          "printed_page": 33,
+          "score": 0.6374
+        },
+        {
+          "rank": 18,
+          "chunk_id": "AAPL_10-K_2026-09-26_p056_c00",
+          "printed_page": 54,
+          "score": 0.6341
+        },
+        {
+          "rank": 19,
+          "chunk_id": "AAPL_10-K_2026-09-26_p063_c01",
+          "printed_page": 61,
+          "score": 0.6273
+        },
+        {
+          "rank": 20,
+          "chunk_id": "AAPL_10-K_2026-09-26_p003_c02",
+          "printed_page": 1,
+          "score": 0.6272
+        }
+      ]
+    },
+    {
+      "id": "g015",
+      "type": "table",
+      "weak_spot": [
+        "split_row"
+      ],
+      "question": "What were Apple's iPad net sales in fiscal 2026?",
+      "seconds": 0.031,
+      "first_rank": 1,
+      "item_ranks": {
+        "27,929": 1
+      },
+      "hit": 1,
+      "cov_k": 1.0,
+      "all_k": 1,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 1.0,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.8012
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c01",
+          "printed_page": 26,
+          "score": 0.7944
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c01",
+          "printed_page": 24,
+          "score": 0.7219
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p041_c00",
+          "printed_page": 39,
+          "score": 0.7003
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c03",
+          "printed_page": 25,
+          "score": 0.6959
+        },
+        {
+          "rank": 6,
+          "chunk_id": "AAPL_10-K_2026-09-26_p034_c00",
+          "printed_page": 32,
+          "score": 0.6927
+        },
+        {
+          "rank": 7,
+          "chunk_id": "AAPL_10-K_2026-09-26_p041_c01",
+          "printed_page": 39,
+          "score": 0.677
+        },
+        {
+          "rank": 8,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c04",
+          "printed_page": 25,
+          "score": 0.6764
+        },
+        {
+          "rank": 9,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c00",
+          "printed_page": 24,
+          "score": 0.6718
+        },
+        {
+          "rank": 10,
+          "chunk_id": "AAPL_10-K_2026-09-26_p054_c02",
+          "printed_page": 52,
+          "score": 0.6621
+        },
+        {
+          "rank": 11,
+          "chunk_id": "AAPL_10-K_2026-09-26_p038_c00",
+          "printed_page": 36,
+          "score": 0.6591
+        },
+        {
+          "rank": 12,
+          "chunk_id": "AAPL_10-K_2026-09-26_p036_c00",
+          "printed_page": 34,
+          "score": 0.6526
+        },
+        {
+          "rank": 13,
+          "chunk_id": "AAPL_10-K_2026-09-26_p055_c00",
+          "printed_page": 53,
+          "score": 0.6478
+        },
+        {
+          "rank": 14,
+          "chunk_id": "AAPL_10-K_2026-09-26_p035_c00",
+          "printed_page": 33,
+          "score": 0.6263
+        },
+        {
+          "rank": 15,
+          "chunk_id": "AAPL_10-K_2026-09-26_p056_c00",
+          "printed_page": 54,
+          "score": 0.621
+        },
+        {
+          "rank": 16,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c02",
+          "printed_page": 27,
+          "score": 0.6181
+        },
+        {
+          "rank": 17,
+          "chunk_id": "AAPL_10-K_2026-09-26_p003_c02",
+          "printed_page": 1,
+          "score": 0.6181
+        },
+        {
+          "rank": 18,
+          "chunk_id": "AAPL_10-K_2026-09-26_p024_c01",
+          "printed_page": 22,
+          "score": 0.6152
+        },
+        {
+          "rank": 19,
+          "chunk_id": "AAPL_10-K_2026-09-26_p063_c01",
+          "printed_page": 61,
+          "score": 0.6101
+        },
+        {
+          "rank": 20,
+          "chunk_id": "AAPL_10-K_2026-09-26_p049_c00",
+          "printed_page": 47,
+          "score": 0.6088
+        }
+      ]
+    },
+    {
+      "id": "g016",
+      "type": "fact",
+      "weak_spot": [
+        "toc_magnet"
+      ],
+      "question": "Does Apple report any unresolved staff comments from the SEC?",
+      "seconds": 0.029,
+      "first_rank": 10,
+      "item_ranks": {
+        "Unresolved Staff Comments None": 10
+      },
+      "hit": 0,
+      "cov_k": 0.0,
+      "all_k": 0,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 0.1,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p007_c04",
+          "printed_page": 5,
+          "score": 0.7236
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p002_c00",
+          "printed_page": null,
+          "score": 0.6759
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p001_c00",
+          "printed_page": null,
+          "score": 0.6613
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p058_c00",
+          "printed_page": 56,
+          "score": 0.657
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p056_c00",
+          "printed_page": 54,
+          "score": 0.6413
+        },
+        {
+          "rank": 6,
+          "chunk_id": "AAPL_10-K_2026-09-26_p065_c00",
+          "printed_page": 63,
+          "score": 0.637
+        },
+        {
+          "rank": 7,
+          "chunk_id": "AAPL_10-K_2026-09-26_p039_c00",
+          "printed_page": 37,
+          "score": 0.6353
+        },
+        {
+          "rank": 8,
+          "chunk_id": "AAPL_10-K_2026-09-26_p037_c00",
+          "printed_page": 35,
+          "score": 0.6321
+        },
+        {
+          "rank": 9,
+          "chunk_id": "AAPL_10-K_2026-09-26_p007_c03",
+          "printed_page": 5,
+          "score": 0.6312
+        },
+        {
+          "rank": 10,
+          "chunk_id": "AAPL_10-K_2026-09-26_p022_c00",
+          "printed_page": 20,
+          "score": 0.6295
+        },
+        {
+          "rank": 11,
+          "chunk_id": "AAPL_10-K_2026-09-26_p065_c01",
+          "printed_page": 63,
+          "score": 0.6281
+        },
+        {
+          "rank": 12,
+          "chunk_id": "AAPL_10-K_2026-09-26_p034_c00",
+          "printed_page": 32,
+          "score": 0.6224
+        },
+        {
+          "rank": 13,
+          "chunk_id": "AAPL_10-K_2026-09-26_p038_c00",
+          "printed_page": 36,
+          "score": 0.6223
+        },
+        {
+          "rank": 14,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c00",
+          "printed_page": 24,
+          "score": 0.6209
+        },
+        {
+          "rank": 15,
+          "chunk_id": "AAPL_10-K_2026-09-26_p003_c02",
+          "printed_page": 1,
+          "score": 0.6189
+        },
+        {
+          "rank": 16,
+          "chunk_id": "AAPL_10-K_2026-09-26_p001_c02",
+          "printed_page": null,
+          "score": 0.6161
+        },
+        {
+          "rank": 17,
+          "chunk_id": "AAPL_10-K_2026-09-26_p063_c01",
+          "printed_page": 61,
+          "score": 0.6076
+        },
+        {
+          "rank": 18,
+          "chunk_id": "AAPL_10-K_2026-09-26_p035_c00",
+          "printed_page": 33,
+          "score": 0.6074
+        },
+        {
+          "rank": 19,
+          "chunk_id": "AAPL_10-K_2026-09-26_p036_c00",
+          "printed_page": 34,
+          "score": 0.6067
+        },
+        {
+          "rank": 20,
+          "chunk_id": "AAPL_10-K_2026-09-26_p052_c00",
+          "printed_page": 50,
+          "score": 0.6039
+        }
+      ]
+    },
+    {
+      "id": "g020",
+      "type": "table",
+      "weak_spot": [],
+      "question": "What was Apple's total gross margin percentage in fiscal 2026?",
+      "seconds": 0.029,
+      "first_rank": 10,
+      "item_ranks": {
+        "48.8": 10
+      },
+      "hit": 0,
+      "cov_k": 0.0,
+      "all_k": 0,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 0.1,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p034_c00",
+          "printed_page": 32,
+          "score": 0.7653
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c01",
+          "printed_page": 24,
+          "score": 0.7307
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p038_c00",
+          "printed_page": 36,
+          "score": 0.7266
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.7213
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p036_c00",
+          "printed_page": 34,
+          "score": 0.721
+        },
+        {
+          "rank": 6,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c01",
+          "printed_page": 27,
+          "score": 0.7071
+        },
+        {
+          "rank": 7,
+          "chunk_id": "AAPL_10-K_2026-09-26_p035_c00",
+          "printed_page": 33,
+          "score": 0.7056
+        },
+        {
+          "rank": 8,
+          "chunk_id": "AAPL_10-K_2026-09-26_p037_c00",
+          "printed_page": 35,
+          "score": 0.701
+        },
+        {
+          "rank": 9,
+          "chunk_id": "AAPL_10-K_2026-09-26_p056_c00",
+          "printed_page": 54,
+          "score": 0.6961
+        },
+        {
+          "rank": 10,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c00",
+          "printed_page": 27,
+          "score": 0.696
+        },
+        {
+          "rank": 11,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c03",
+          "printed_page": 25,
+          "score": 0.6916
+        },
+        {
+          "rank": 12,
+          "chunk_id": "AAPL_10-K_2026-09-26_p041_c01",
+          "printed_page": 39,
+          "score": 0.6781
+        },
+        {
+          "rank": 13,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c00",
+          "printed_page": 24,
+          "score": 0.673
+        },
+        {
+          "rank": 14,
+          "chunk_id": "AAPL_10-K_2026-09-26_p063_c01",
+          "printed_page": 61,
+          "score": 0.6672
+        },
+        {
+          "rank": 15,
+          "chunk_id": "AAPL_10-K_2026-09-26_p003_c02",
+          "printed_page": 1,
+          "score": 0.6624
+        },
+        {
+          "rank": 16,
+          "chunk_id": "AAPL_10-K_2026-09-26_p025_c00",
+          "printed_page": 23,
+          "score": 0.6618
+        },
+        {
+          "rank": 17,
+          "chunk_id": "AAPL_10-K_2026-09-26_p041_c00",
+          "printed_page": 39,
+          "score": 0.6522
+        },
+        {
+          "rank": 18,
+          "chunk_id": "AAPL_10-K_2026-09-26_p054_c02",
+          "printed_page": 52,
+          "score": 0.6517
+        },
+        {
+          "rank": 19,
+          "chunk_id": "AAPL_10-K_2026-09-26_p048_c01",
+          "printed_page": 46,
+          "score": 0.6502
+        },
+        {
+          "rank": 20,
+          "chunk_id": "AAPL_10-K_2026-09-26_p052_c00",
+          "printed_page": 50,
+          "score": 0.6493
+        }
+      ]
+    },
+    {
+      "id": "g021",
+      "type": "calculation",
+      "weak_spot": [
+        "multi_number"
+      ],
+      "question": "What was Apple's operating income in fiscal 2026, and how much did it increase from fiscal 2025?",
+      "seconds": 0.03,
+      "first_rank": 1,
+      "item_ranks": {
+        "158,063": 1,
+        "133,050": 1
+      },
+      "hit": 1,
+      "cov_k": 1.0,
+      "all_k": 1,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 1.0,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p034_c00",
+          "printed_page": 32,
+          "score": 0.7305
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.7272
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p038_c00",
+          "printed_page": 36,
+          "score": 0.7171
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c01",
+          "printed_page": 24,
+          "score": 0.7169
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c03",
+          "printed_page": 25,
+          "score": 0.707
+        },
+        {
+          "rank": 6,
+          "chunk_id": "AAPL_10-K_2026-09-26_p036_c00",
+          "printed_page": 34,
+          "score": 0.6964
+        },
+        {
+          "rank": 7,
+          "chunk_id": "AAPL_10-K_2026-09-26_p035_c00",
+          "printed_page": 33,
+          "score": 0.6936
+        },
+        {
+          "rank": 8,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c01",
+          "printed_page": 27,
+          "score": 0.6936
+        },
+        {
+          "rank": 9,
+          "chunk_id": "AAPL_10-K_2026-09-26_p056_c00",
+          "printed_page": 54,
+          "score": 0.6788
+        },
+        {
+          "rank": 10,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c00",
+          "printed_page": 24,
+          "score": 0.6751
+        },
+        {
+          "rank": 11,
+          "chunk_id": "AAPL_10-K_2026-09-26_p052_c00",
+          "printed_page": 50,
+          "score": 0.671
+        },
+        {
+          "rank": 12,
+          "chunk_id": "AAPL_10-K_2026-09-26_p030_c00",
+          "printed_page": 28,
+          "score": 0.6648
+        },
+        {
+          "rank": 13,
+          "chunk_id": "AAPL_10-K_2026-09-26_p063_c01",
+          "printed_page": 61,
+          "score": 0.6627
+        },
+        {
+          "rank": 14,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c02",
+          "printed_page": 27,
+          "score": 0.6576
+        },
+        {
+          "rank": 15,
+          "chunk_id": "AAPL_10-K_2026-09-26_p049_c00",
+          "printed_page": 47,
+          "score": 0.6541
+        },
+        {
+          "rank": 16,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c01",
+          "printed_page": 26,
+          "score": 0.6527
+        },
+        {
+          "rank": 17,
+          "chunk_id": "AAPL_10-K_2026-09-26_p041_c01",
+          "printed_page": 39,
+          "score": 0.6521
+        },
+        {
+          "rank": 18,
+          "chunk_id": "AAPL_10-K_2026-09-26_p003_c02",
+          "printed_page": 1,
+          "score": 0.6515
+        },
+        {
+          "rank": 19,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c04",
+          "printed_page": 25,
+          "score": 0.6511
+        },
+        {
+          "rank": 20,
+          "chunk_id": "AAPL_10-K_2026-09-26_p007_c02",
+          "printed_page": 5,
+          "score": 0.6487
+        }
+      ]
+    },
+    {
+      "id": "g022",
+      "type": "fact",
+      "weak_spot": [
+        "conflicting_figures"
+      ],
+      "question": "How much common stock did Apple repurchase in fiscal 2026, and how many shares was that?",
+      "seconds": 0.031,
+      "first_rank": 1,
+      "item_ranks": {
+        "85.8": 1,
+        "297 million shares": 1
+      },
+      "hit": 1,
+      "cov_k": 1.0,
+      "all_k": 1,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 1.0,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p051_c02",
+          "printed_page": 49,
+          "score": 0.7873
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p024_c01",
+          "printed_page": 22,
+          "score": 0.7672
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p037_c00",
+          "printed_page": 35,
+          "score": 0.7638
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p051_c03",
+          "printed_page": 49,
+          "score": 0.7635
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p036_c00",
+          "printed_page": 34,
+          "score": 0.7527
+        },
+        {
+          "rank": 6,
+          "chunk_id": "AAPL_10-K_2026-09-26_p034_c00",
+          "printed_page": 32,
+          "score": 0.7489
+        },
+        {
+          "rank": 7,
+          "chunk_id": "AAPL_10-K_2026-09-26_p024_c02",
+          "printed_page": 22,
+          "score": 0.7282
+        },
+        {
+          "rank": 8,
+          "chunk_id": "AAPL_10-K_2026-09-26_p024_c00",
+          "printed_page": 22,
+          "score": 0.7266
+        },
+        {
+          "rank": 9,
+          "chunk_id": "AAPL_10-K_2026-09-26_p030_c04",
+          "printed_page": 28,
+          "score": 0.7265
+        },
+        {
+          "rank": 10,
+          "chunk_id": "AAPL_10-K_2026-09-26_p038_c00",
+          "printed_page": 36,
+          "score": 0.7215
+        },
+        {
+          "rank": 11,
+          "chunk_id": "AAPL_10-K_2026-09-26_p052_c00",
+          "printed_page": 50,
+          "score": 0.7094
+        },
+        {
+          "rank": 12,
+          "chunk_id": "AAPL_10-K_2026-09-26_p063_c01",
+          "printed_page": 61,
+          "score": 0.7014
+        },
+        {
+          "rank": 13,
+          "chunk_id": "AAPL_10-K_2026-09-26_p035_c00",
+          "printed_page": 33,
+          "score": 0.6875
+        },
+        {
+          "rank": 14,
+          "chunk_id": "AAPL_10-K_2026-09-26_p056_c00",
+          "printed_page": 54,
+          "score": 0.6871
+        },
+        {
+          "rank": 15,
+          "chunk_id": "AAPL_10-K_2026-09-26_p037_c01",
+          "printed_page": 35,
+          "score": 0.6818
+        },
+        {
+          "rank": 16,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c01",
+          "printed_page": 24,
+          "score": 0.6804
+        },
+        {
+          "rank": 17,
+          "chunk_id": "AAPL_10-K_2026-09-26_p025_c00",
+          "printed_page": 23,
+          "score": 0.677
+        },
+        {
+          "rank": 18,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.6769
+        },
+        {
+          "rank": 19,
+          "chunk_id": "AAPL_10-K_2026-09-26_p001_c00",
+          "printed_page": null,
+          "score": 0.6741
+        },
+        {
+          "rank": 20,
+          "chunk_id": "AAPL_10-K_2026-09-26_p001_c01",
+          "printed_page": null,
+          "score": 0.6705
+        }
+      ]
+    },
+    {
+      "id": "g023",
+      "type": "rephrased",
+      "weak_spot": [],
+      "question": "What did Apple earn after all expenses in fiscal 2026?",
+      "seconds": 0.03,
+      "first_rank": 2,
+      "item_ranks": {
+        "132,175": 2
+      },
+      "hit": 1,
+      "cov_k": 1.0,
+      "all_k": 1,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 0.5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p034_c00",
+          "printed_page": 32,
+          "score": 0.7655
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p038_c00",
+          "printed_page": 36,
+          "score": 0.7645
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p035_c00",
+          "printed_page": 33,
+          "score": 0.7449
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c01",
+          "printed_page": 24,
+          "score": 0.7408
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p036_c00",
+          "printed_page": 34,
+          "score": 0.7341
+        },
+        {
+          "rank": 6,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.7152
+        },
+        {
+          "rank": 7,
+          "chunk_id": "AAPL_10-K_2026-09-26_p056_c00",
+          "printed_page": 54,
+          "score": 0.7104
+        },
+        {
+          "rank": 8,
+          "chunk_id": "AAPL_10-K_2026-09-26_p063_c01",
+          "printed_page": 61,
+          "score": 0.6916
+        },
+        {
+          "rank": 9,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c00",
+          "printed_page": 24,
+          "score": 0.6901
+        },
+        {
+          "rank": 10,
+          "chunk_id": "AAPL_10-K_2026-09-26_p049_c00",
+          "printed_page": 47,
+          "score": 0.687
+        },
+        {
+          "rank": 11,
+          "chunk_id": "AAPL_10-K_2026-09-26_p007_c02",
+          "printed_page": 5,
+          "score": 0.687
+        },
+        {
+          "rank": 12,
+          "chunk_id": "AAPL_10-K_2026-09-26_p037_c00",
+          "printed_page": 35,
+          "score": 0.6857
+        },
+        {
+          "rank": 13,
+          "chunk_id": "AAPL_10-K_2026-09-26_p003_c02",
+          "printed_page": 1,
+          "score": 0.6843
+        },
+        {
+          "rank": 14,
+          "chunk_id": "AAPL_10-K_2026-09-26_p052_c00",
+          "printed_page": 50,
+          "score": 0.6837
+        },
+        {
+          "rank": 15,
+          "chunk_id": "AAPL_10-K_2026-09-26_p041_c01",
+          "printed_page": 39,
+          "score": 0.6729
+        },
+        {
+          "rank": 16,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c03",
+          "printed_page": 25,
+          "score": 0.6666
+        },
+        {
+          "rank": 17,
+          "chunk_id": "AAPL_10-K_2026-09-26_p041_c00",
+          "printed_page": 39,
+          "score": 0.6634
+        },
+        {
+          "rank": 18,
+          "chunk_id": "AAPL_10-K_2026-09-26_p045_c02",
+          "printed_page": 43,
+          "score": 0.6578
+        },
+        {
+          "rank": 19,
+          "chunk_id": "AAPL_10-K_2026-09-26_p054_c02",
+          "printed_page": 52,
+          "score": 0.652
+        },
+        {
+          "rank": 20,
+          "chunk_id": "AAPL_10-K_2026-09-26_p046_c02",
+          "printed_page": 44,
+          "score": 0.652
+        }
+      ]
+    },
+    {
+      "id": "g024",
+      "type": "rephrased",
+      "weak_spot": [],
+      "question": "How much did Apple spend on inventing new products in fiscal 2026?",
+      "seconds": 0.028,
+      "first_rank": 2,
+      "item_ranks": {
+        "45,765": 2
+      },
+      "hit": 1,
+      "cov_k": 1.0,
+      "all_k": 1,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 0.5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c01",
+          "printed_page": 24,
+          "score": 0.7243
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p034_c00",
+          "printed_page": 32,
+          "score": 0.7057
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p038_c00",
+          "printed_page": 36,
+          "score": 0.6981
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c00",
+          "printed_page": 26,
+          "score": 0.6924
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p036_c00",
+          "printed_page": 34,
+          "score": 0.6719
+        },
+        {
+          "rank": 6,
+          "chunk_id": "AAPL_10-K_2026-09-26_p026_c00",
+          "printed_page": 24,
+          "score": 0.6589
+        },
+        {
+          "rank": 7,
+          "chunk_id": "AAPL_10-K_2026-09-26_p054_c02",
+          "printed_page": 52,
+          "score": 0.6494
+        },
+        {
+          "rank": 8,
+          "chunk_id": "AAPL_10-K_2026-09-26_p056_c00",
+          "printed_page": 54,
+          "score": 0.6455
+        },
+        {
+          "rank": 9,
+          "chunk_id": "AAPL_10-K_2026-09-26_p035_c00",
+          "printed_page": 33,
+          "score": 0.6382
+        },
+        {
+          "rank": 10,
+          "chunk_id": "AAPL_10-K_2026-09-26_p028_c01",
+          "printed_page": 26,
+          "score": 0.6341
+        },
+        {
+          "rank": 11,
+          "chunk_id": "AAPL_10-K_2026-09-26_p003_c02",
+          "printed_page": 1,
+          "score": 0.6307
+        },
+        {
+          "rank": 12,
+          "chunk_id": "AAPL_10-K_2026-09-26_p027_c03",
+          "printed_page": 25,
+          "score": 0.625
+        },
+        {
+          "rank": 13,
+          "chunk_id": "AAPL_10-K_2026-09-26_p063_c01",
+          "printed_page": 61,
+          "score": 0.6241
+        },
+        {
+          "rank": 14,
+          "chunk_id": "AAPL_10-K_2026-09-26_p029_c02",
+          "printed_page": 27,
+          "score": 0.6197
+        },
+        {
+          "rank": 15,
+          "chunk_id": "AAPL_10-K_2026-09-26_p041_c00",
+          "printed_page": 39,
+          "score": 0.6159
+        },
+        {
+          "rank": 16,
+          "chunk_id": "AAPL_10-K_2026-09-26_p037_c00",
+          "printed_page": 35,
+          "score": 0.6122
+        },
+        {
+          "rank": 17,
+          "chunk_id": "AAPL_10-K_2026-09-26_p052_c00",
+          "printed_page": 50,
+          "score": 0.6108
+        },
+        {
+          "rank": 18,
+          "chunk_id": "AAPL_10-K_2026-09-26_p024_c01",
+          "printed_page": 22,
+          "score": 0.6079
+        },
+        {
+          "rank": 19,
+          "chunk_id": "AAPL_10-K_2026-09-26_p041_c01",
+          "printed_page": 39,
+          "score": 0.6034
+        },
+        {
+          "rank": 20,
+          "chunk_id": "AAPL_10-K_2026-09-26_p049_c00",
+          "printed_page": 47,
+          "score": 0.6032
+        }
+      ]
+    },
+    {
+      "id": "g017",
+      "type": "narrative",
+      "weak_spot": [
+        "toc_magnet"
+      ],
+      "question": "Who is responsible for managing Apple's cybersecurity risks, and who oversees cybersecurity at board level?",
+      "seconds": 0.031,
+      "first_rank": 1,
+      "item_ranks": {
+        "Head of Corporate Information Security, has overall responsibility": 2,
+        "The Audit Committee assists the Board in the oversight and monitoring of cybersecurity matters": 1
+      },
+      "hit": 1,
+      "cov_k": 1.0,
+      "all_k": 1,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 1.0,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p022_c02",
+          "printed_page": 20,
+          "score": 0.6779
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p022_c00",
+          "printed_page": 20,
+          "score": 0.6624
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p022_c01",
+          "printed_page": 20,
+          "score": 0.6616
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p002_c00",
+          "printed_page": null,
+          "score": 0.6208
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p022_c03",
+          "printed_page": 20,
+          "score": 0.6122
+        },
+        {
+          "rank": 6,
+          "chunk_id": "AAPL_10-K_2026-09-26_p007_c03",
+          "printed_page": 5,
+          "score": 0.5881
+        },
+        {
+          "rank": 7,
+          "chunk_id": "AAPL_10-K_2026-09-26_p058_c00",
+          "printed_page": 56,
+          "score": 0.5879
+        },
+        {
+          "rank": 8,
+          "chunk_id": "AAPL_10-K_2026-09-26_p014_c07",
+          "printed_page": 12,
+          "score": 0.5842
+        },
+        {
+          "rank": 9,
+          "chunk_id": "AAPL_10-K_2026-09-26_p016_c01",
+          "printed_page": 14,
+          "score": 0.5763
+        },
+        {
+          "rank": 10,
+          "chunk_id": "AAPL_10-K_2026-09-26_p007_c04",
+          "printed_page": 5,
+          "score": 0.575
+        },
+        {
+          "rank": 11,
+          "chunk_id": "AAPL_10-K_2026-09-26_p065_c00",
+          "printed_page": 63,
+          "score": 0.5747
+        },
+        {
+          "rank": 12,
+          "chunk_id": "AAPL_10-K_2026-09-26_p001_c00",
+          "printed_page": null,
+          "score": 0.5745
+        },
+        {
+          "rank": 13,
+          "chunk_id": "AAPL_10-K_2026-09-26_p012_c00",
+          "printed_page": 10,
+          "score": 0.5689
+        },
+        {
+          "rank": 14,
+          "chunk_id": "AAPL_10-K_2026-09-26_p014_c08",
+          "printed_page": 12,
+          "score": 0.5673
+        },
+        {
+          "rank": 15,
+          "chunk_id": "AAPL_10-K_2026-09-26_p019_c06",
+          "printed_page": 17,
+          "score": 0.5648
+        },
+        {
+          "rank": 16,
+          "chunk_id": "AAPL_10-K_2026-09-26_p018_c02",
+          "printed_page": 16,
+          "score": 0.5633
+        },
+        {
+          "rank": 17,
+          "chunk_id": "AAPL_10-K_2026-09-26_p004_c02",
+          "printed_page": 2,
+          "score": 0.56
+        },
+        {
+          "rank": 18,
+          "chunk_id": "AAPL_10-K_2026-09-26_p003_c02",
+          "printed_page": 1,
+          "score": 0.5591
+        },
+        {
+          "rank": 19,
+          "chunk_id": "AAPL_10-K_2026-09-26_p016_c07",
+          "printed_page": 14,
+          "score": 0.5581
+        },
+        {
+          "rank": 20,
+          "chunk_id": "AAPL_10-K_2026-09-26_p015_c00",
+          "printed_page": 13,
+          "score": 0.5577
+        }
+      ]
+    },
+    {
+      "id": "g018",
+      "type": "narrative",
+      "weak_spot": [
+        "cross_page"
+      ],
+      "question": "According to Apple, how can artificial intelligence increase the risk that errors, bugs and vulnerabilities in its products are exploited by third parties?",
+      "seconds": 0.034,
+      "first_rank": 1,
+      "item_ranks": {
+        "exploited by third parties, compromising the safety and": 1,
+        "This risk increases as artificial intelligence technologies are used to produce highly targeted phishing campaigns": 7
+      },
+      "hit": 1,
+      "cov_k": 0.5,
+      "all_k": 0,
+      "cov_10": 1.0,
+      "cov_depth": 1.0,
+      "mrr": 1.0,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "AAPL_10-K_2026-09-26_p011_c08",
+          "printed_page": 9,
+          "score": 0.8018
+        },
+        {
+          "rank": 2,
+          "chunk_id": "AAPL_10-K_2026-09-26_p011_c06",
+          "printed_page": 9,
+          "score": 0.7585
+        },
+        {
+          "rank": 3,
+          "chunk_id": "AAPL_10-K_2026-09-26_p011_c07",
+          "printed_page": 9,
+          "score": 0.7454
+        },
+        {
+          "rank": 4,
+          "chunk_id": "AAPL_10-K_2026-09-26_p013_c02",
+          "printed_page": 11,
+          "score": 0.7425
+        },
+        {
+          "rank": 5,
+          "chunk_id": "AAPL_10-K_2026-09-26_p012_c03",
+          "printed_page": 10,
+          "score": 0.7359
+        },
+        {
+          "rank": 6,
+          "chunk_id": "AAPL_10-K_2026-09-26_p014_c08",
+          "printed_page": 12,
+          "score": 0.7237
+        },
+        {
+          "rank": 7,
+          "chunk_id": "AAPL_10-K_2026-09-26_p012_c00",
+          "printed_page": 10,
+          "score": 0.7222
+        },
+        {
+          "rank": 8,
+          "chunk_id": "AAPL_10-K_2026-09-26_p015_c05",
+          "printed_page": 13,
+          "score": 0.7184
+        },
+        {
+          "rank": 9,
+          "chunk_id": "AAPL_10-K_2026-09-26_p006_c07",
+          "printed_page": 4,
+          "score": 0.7182
+        },
+        {
+          "rank": 10,
+          "chunk_id": "AAPL_10-K_2026-09-26_p016_c04",
+          "printed_page": 14,
+          "score": 0.7173
+        },
+        {
+          "rank": 11,
+          "chunk_id": "AAPL_10-K_2026-09-26_p015_c04",
+          "printed_page": 13,
+          "score": 0.7159
+        },
+        {
+          "rank": 12,
+          "chunk_id": "AAPL_10-K_2026-09-26_p013_c00",
+          "printed_page": 11,
+          "score": 0.7141
+        },
+        {
+          "rank": 13,
+          "chunk_id": "AAPL_10-K_2026-09-26_p015_c00",
+          "printed_page": 13,
+          "score": 0.7089
+        },
+        {
+          "rank": 14,
+          "chunk_id": "AAPL_10-K_2026-09-26_p015_c08",
+          "printed_page": 13,
+          "score": 0.7075
+        },
+        {
+          "rank": 15,
+          "chunk_id": "AAPL_10-K_2026-09-26_p018_c05",
+          "printed_page": 16,
+          "score": 0.7069
+        },
+        {
+          "rank": 16,
+          "chunk_id": "AAPL_10-K_2026-09-26_p015_c07",
+          "printed_page": 13,
+          "score": 0.7061
+        },
+        {
+          "rank": 17,
+          "chunk_id": "AAPL_10-K_2026-09-26_p014_c07",
+          "printed_page": 12,
+          "score": 0.7055
+        },
+        {
+          "rank": 18,
+          "chunk_id": "AAPL_10-K_2026-09-26_p016_c01",
+          "printed_page": 14,
+          "score": 0.7044
+        },
+        {
+          "rank": 19,
+          "chunk_id": "AAPL_10-K_2026-09-26_p014_c06",
+          "printed_page": 12,
+          "score": 0.7042
+        },
+        {
+          "rank": 20,
+          "chunk_id": "AAPL_10-K_2026-09-26_p016_c06",
+          "printed_page": 14,
+          "score": 0.6991
+        }
+      ]
+    }
+  ]
+}

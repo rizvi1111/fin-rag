@@ -135,3 +135,43 @@
 **Open questions / TODO**
 - Split rows are wider than footnotes ("Mac" with no marker on p.39) → Phase 3 parser
 - Grow to 100+ with LLM-drafted questions + human review (backlog)
+
+## Phase 2 · Step 9 — Eval script ✅ (2026-11-27)
+**Done**
+- scripts/evaluate.py: retrieval mode (seconds), full mode (~86s/question), --rescore (re-grade a saved run, no LLM)
+- Retrieval metrics: hit, evidence coverage@k (main), all@k, cov@10/@20, MRR. Answer metrics: correct,
+  correct_cited, numbers_ok, cite_ok, trap_refused, wrong_refusal, hedged, seconds
+- Results by type and by weak spot; full runs → data/runs/*.json; one line per run → evals/runs.csv
+- evals/manual_grades.json for answers with no automatic check (narrative, no-number)
+- ask.py refactor: load_retriever() + retrieve_with() → one retrieval code path for ask/eval
+
+**Decisions**
+- Evidence coverage as main retrieval metric (handles chunk overlap + partial evidence)
+- Retrieve to depth 20, report @5: rank 6–20 → reranking; beyond 20 → chunking/hybrid
+- Store raw outputs once, grade many times (--rescore): evaluator fixes don't need a 36-min re-run
+- Answer status: refused (phrase only) / hedged (phrase + content) / answered
+- expected_numbers = only numbers the question asks for (fixed g005, g021)
+
+## Phase 2 · Step 10 — Baseline ✅ (2026-11-27)
+Config: bge-small-en-v1.5, 1,000/150 page-bounded chunks, dense only, no rerank, llama3.2:3b, k=5
+| Metric | Baseline |
+|---|---|
+| Retrieval cov@5 / all@5 / MRR | 0.88 / 0.86 / 0.72 |
+| Retrieval cov@10 | 1.00 (all misses are ranking, not recall) |
+| Answers correct (real questions) | 16/21 = 0.76 |
+| Traps refused | 4/4 |
+| Correct AND properly cited | 11/21 = 0.52 |
+| Avg latency | 86s/question (CPU; drifts 50 → 199s, noisy) |
+
+**Failures by cause**
+- Ranking: g016 (TOC magnet + mixed-topic chunk, rank 10), g020 (table chunk, exact phrase, rank 10), g018 (2nd half rank 7)
+- Generation: g023 answered operating income for "after all expenses"; g024 refused R&D for "inventing"
+- Citation: g002, g005, g013 cite the narrative chunk; g012 uncited; g020 derived answer, no matching source
+- Units: g022 "296,699 shares" (table in thousands) + hedged
+
+# ✅ PHASE 2 COMPLETE — measured baseline to beat
+
+**Next: Phase 3 (improve one layer at a time, re-run evals after each)**
+- Biggest gap = citations (0.76 correct → 0.52 correct+cited)
+- Candidate order: reranking (g016/g018/g020 + maybe citations) → hybrid BM25+RRF (g020) →
+  section-aware chunking (g016) → table-aware chunking (year/label context) → citation prompt/verification

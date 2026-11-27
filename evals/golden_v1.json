@@ -141,7 +141,6 @@
       "expected": "2024: $31,370 million; 2026: $45,765 million, i.e. $14,395 million higher",
       "expected_numbers": [
         "31,370",
-        "45,765",
         "14,395"
       ],
       "evidence_numbers": [
@@ -558,7 +557,6 @@
       "expected": "2026: $158,063 million; 2025: $133,050 million; increase of $25,013 million",
       "expected_numbers": [
         "158,063",
-        "133,050",
         "25,013"
       ],
       "evidence_numbers": [

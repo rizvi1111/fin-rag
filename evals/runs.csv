@@ -1,4 +1,3 @@
-timestamp,mode,golden,k,depth,embed_model,note,n,hit,cov_k,all_k,cov_10,cov_depth,mrr,avg_retrieval_s
-20261127_1611,retrieval,v1,5,20,BAAI/bge-small-en-v1.5,"baseline: bge-small, 1000/150 chunks, no rerank",21,0.905,0.881,0.857,1.0,1.0,0.724,0.081
-20261127_1621,full,v1,5,20,BAAI/bge-small-en-v1.5,llama3.2:3b,g001 g005 g016 g003,full-mode test,4,0.667,0.667,0.667,1.0,1.0,0.478,1.0,0.333,1.0,0.0,63.83
-20261127_1820,retrieval,v1,5,20,BAAI/bge-small-en-v1.5,,all,"baseline: bge-small, 1000/150 chunks, no rerank",21,0.905,0.881,0.857,1.0,1.0,0.724,,,,,0.073
+timestamp,mode,golden,k,depth,embed_model,llm,ids,note,n,hit,cov_k,all_k,cov_10,cov_depth,mrr,correct,correct_cited,numbers_ok,cite_ok,trap_refused,wrong_refusal,hedged,seconds,rescored_from
+20261127_1933,retrieval,v1,5,20,BAAI/bge-small-en-v1.5,,all,"baseline: bge-small, 1000/150 chunks, no rerank",21,0.905,0.881,0.857,1.0,1.0,0.724,,,,,,,,0.081,
+20261127_1933,full,v1,5,20,BAAI/bge-small-en-v1.5,llama3.2:3b,all,"baseline full (rescored: fixed g005/g021 key, refusal classes, manual grades)",25,0.905,0.881,0.857,1.0,1.0,0.724,0.8,0.524,0.867,0.55,1.0,0.048,0.04,85.977,eval_full_20261127_1901
