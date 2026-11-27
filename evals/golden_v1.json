@@ -1,0 +1,320 @@
+{
+  "version": "v1",
+  "doc_id": "AAPL_10-K_2026-09-26",
+  "created": "2026-11-27",
+  "questions": [
+    {
+      "id": "g001",
+      "origin": "smoke:q01",
+      "type": "table",
+      "weak_spot": [],
+      "question": "How much revenue did Apple make in 2026?",
+      "expected": "$478,834 million total net sales",
+      "expected_numbers": [
+        "478,834"
+      ],
+      "evidence_numbers": [
+        "478,834"
+      ],
+      "evidence_phrases": [],
+      "evidence_chunks": {
+        "478,834": [
+          "AAPL_10-K_2026-09-26_p027_c03",
+          "AAPL_10-K_2026-09-26_p028_c00",
+          "AAPL_10-K_2026-09-26_p034_c00",
+          "AAPL_10-K_2026-09-26_p041_c00",
+          "AAPL_10-K_2026-09-26_p054_c02",
+          "AAPL_10-K_2026-09-26_p055_c00"
+        ]
+      },
+      "expected_chunks": [
+        "AAPL_10-K_2026-09-26_p027_c03",
+        "AAPL_10-K_2026-09-26_p028_c00",
+        "AAPL_10-K_2026-09-26_p034_c00",
+        "AAPL_10-K_2026-09-26_p041_c00",
+        "AAPL_10-K_2026-09-26_p054_c02",
+        "AAPL_10-K_2026-09-26_p055_c00"
+      ],
+      "expected_pages": [
+        25,
+        26,
+        32,
+        39,
+        52,
+        53
+      ]
+    },
+    {
+      "id": "g002",
+      "origin": "smoke:q02",
+      "type": "table",
+      "weak_spot": [
+        "split_row"
+      ],
+      "question": "What were Apple's net sales in Greater China in 2026?",
+      "expected": "$82,378 million",
+      "expected_numbers": [
+        "82,378"
+      ],
+      "evidence_numbers": [
+        "82,378"
+      ],
+      "evidence_phrases": [],
+      "evidence_chunks": {
+        "82,378": [
+          "AAPL_10-K_2026-09-26_p027_c03",
+          "AAPL_10-K_2026-09-26_p054_c02",
+          "AAPL_10-K_2026-09-26_p055_c00"
+        ]
+      },
+      "expected_chunks": [
+        "AAPL_10-K_2026-09-26_p027_c03",
+        "AAPL_10-K_2026-09-26_p054_c02",
+        "AAPL_10-K_2026-09-26_p055_c00"
+      ],
+      "expected_pages": [
+        25,
+        52,
+        53
+      ]
+    },
+    {
+      "id": "g003",
+      "origin": "smoke:q03",
+      "type": "trap",
+      "weak_spot": [],
+      "question": "What was Microsoft's revenue in 2026?",
+      "expected": "Not in the filing (should refuse)",
+      "expected_numbers": [],
+      "evidence_numbers": [],
+      "evidence_phrases": [],
+      "evidence_chunks": {},
+      "expected_chunks": [],
+      "expected_pages": []
+    },
+    {
+      "id": "g004",
+      "origin": "smoke:q04",
+      "type": "table",
+      "weak_spot": [],
+      "question": "What was Apple's net income as of September 26, 2026?",
+      "expected": "$132,175 million",
+      "expected_numbers": [
+        "132,175"
+      ],
+      "evidence_numbers": [
+        "132,175"
+      ],
+      "evidence_phrases": [],
+      "evidence_chunks": {
+        "132,175": [
+          "AAPL_10-K_2026-09-26_p034_c01",
+          "AAPL_10-K_2026-09-26_p035_c00",
+          "AAPL_10-K_2026-09-26_p037_c00",
+          "AAPL_10-K_2026-09-26_p038_c00",
+          "AAPL_10-K_2026-09-26_p041_c02"
+        ]
+      },
+      "expected_chunks": [
+        "AAPL_10-K_2026-09-26_p034_c01",
+        "AAPL_10-K_2026-09-26_p035_c00",
+        "AAPL_10-K_2026-09-26_p037_c00",
+        "AAPL_10-K_2026-09-26_p038_c00",
+        "AAPL_10-K_2026-09-26_p041_c02"
+      ],
+      "expected_pages": [
+        32,
+        33,
+        35,
+        36,
+        39
+      ]
+    },
+    {
+      "id": "g005",
+      "origin": "smoke:q05",
+      "type": "calculation",
+      "weak_spot": [
+        "multi_number"
+      ],
+      "question": "What was Apple's R&D expense in 2024, and how much higher was it in 2026?",
+      "expected": "2024: $31,370 million; 2026: $45,765 million, i.e. $14,395 million higher",
+      "expected_numbers": [
+        "31,370",
+        "45,765",
+        "14,395"
+      ],
+      "evidence_numbers": [
+        "31,370",
+        "45,765"
+      ],
+      "evidence_phrases": [],
+      "evidence_chunks": {
+        "31,370": [
+          "AAPL_10-K_2026-09-26_p029_c01",
+          "AAPL_10-K_2026-09-26_p034_c00",
+          "AAPL_10-K_2026-09-26_p054_c03"
+        ],
+        "45,765": [
+          "AAPL_10-K_2026-09-26_p029_c01",
+          "AAPL_10-K_2026-09-26_p034_c00",
+          "AAPL_10-K_2026-09-26_p054_c02"
+        ]
+      },
+      "expected_chunks": [
+        "AAPL_10-K_2026-09-26_p029_c01",
+        "AAPL_10-K_2026-09-26_p034_c00",
+        "AAPL_10-K_2026-09-26_p054_c02",
+        "AAPL_10-K_2026-09-26_p054_c03"
+      ],
+      "expected_pages": [
+        27,
+        32,
+        52
+      ]
+    },
+    {
+      "id": "g006",
+      "origin": "smoke:q06",
+      "type": "narrative",
+      "weak_spot": [],
+      "question": "Why did the Services gross margin increase in 2026 compared to 2025?",
+      "expected": "Higher Services net sales and a different mix of services, partially offset by higher costs",
+      "expected_numbers": [],
+      "evidence_numbers": [],
+      "evidence_phrases": [
+        "different mix of services"
+      ],
+      "evidence_chunks": {
+        "different mix of services": [
+          "AAPL_10-K_2026-09-26_p029_c00",
+          "AAPL_10-K_2026-09-26_p029_c01"
+        ]
+      },
+      "expected_chunks": [
+        "AAPL_10-K_2026-09-26_p029_c00",
+        "AAPL_10-K_2026-09-26_p029_c01"
+      ],
+      "expected_pages": [
+        27
+      ]
+    },
+    {
+      "id": "g007",
+      "origin": "smoke:q07",
+      "type": "fact",
+      "weak_spot": [],
+      "question": "How many employees did Apple have in 2026?",
+      "expected": "Approximately 167,000 full-time equivalent employees",
+      "expected_numbers": [
+        "167,000"
+      ],
+      "evidence_numbers": [
+        "167,000"
+      ],
+      "evidence_phrases": [],
+      "evidence_chunks": {
+        "167,000": [
+          "AAPL_10-K_2026-09-26_p007_c01",
+          "AAPL_10-K_2026-09-26_p007_c02"
+        ]
+      },
+      "expected_chunks": [
+        "AAPL_10-K_2026-09-26_p007_c01",
+        "AAPL_10-K_2026-09-26_p007_c02"
+      ],
+      "expected_pages": [
+        5
+      ]
+    },
+    {
+      "id": "g008",
+      "origin": "smoke:q08",
+      "type": "calculation",
+      "weak_spot": [
+        "multi_number"
+      ],
+      "question": "By what percentage did Mac sales grow from 2025 to 2026?",
+      "expected": "13% as reported (from $33,708 million to $37,929 million; precisely about 12.5%)",
+      "expected_numbers": [],
+      "evidence_numbers": [
+        "33,708",
+        "37,929"
+      ],
+      "evidence_phrases": [],
+      "evidence_chunks": {
+        "33,708": [
+          "AAPL_10-K_2026-09-26_p028_c00",
+          "AAPL_10-K_2026-09-26_p041_c00"
+        ],
+        "37,929": [
+          "AAPL_10-K_2026-09-26_p028_c00",
+          "AAPL_10-K_2026-09-26_p041_c00"
+        ]
+      },
+      "expected_chunks": [
+        "AAPL_10-K_2026-09-26_p028_c00",
+        "AAPL_10-K_2026-09-26_p041_c00"
+      ],
+      "expected_pages": [
+        26,
+        39
+      ]
+    },
+    {
+      "id": "g009",
+      "origin": "smoke:q09",
+      "type": "rephrased",
+      "weak_spot": [],
+      "question": "What was Apple's top line for FY26?",
+      "expected": "$478,834 million total net sales",
+      "expected_numbers": [
+        "478,834"
+      ],
+      "evidence_numbers": [
+        "478,834"
+      ],
+      "evidence_phrases": [],
+      "evidence_chunks": {
+        "478,834": [
+          "AAPL_10-K_2026-09-26_p027_c03",
+          "AAPL_10-K_2026-09-26_p028_c00",
+          "AAPL_10-K_2026-09-26_p034_c00",
+          "AAPL_10-K_2026-09-26_p041_c00",
+          "AAPL_10-K_2026-09-26_p054_c02",
+          "AAPL_10-K_2026-09-26_p055_c00"
+        ]
+      },
+      "expected_chunks": [
+        "AAPL_10-K_2026-09-26_p027_c03",
+        "AAPL_10-K_2026-09-26_p028_c00",
+        "AAPL_10-K_2026-09-26_p034_c00",
+        "AAPL_10-K_2026-09-26_p041_c00",
+        "AAPL_10-K_2026-09-26_p054_c02",
+        "AAPL_10-K_2026-09-26_p055_c00"
+      ],
+      "expected_pages": [
+        25,
+        26,
+        32,
+        39,
+        52,
+        53
+      ]
+    },
+    {
+      "id": "g010",
+      "origin": "smoke:q10",
+      "type": "trap",
+      "weak_spot": [],
+      "question": "What will Apple's revenue be in 2027?",
+      "expected": "Not in the filing (should refuse)",
+      "expected_numbers": [],
+      "evidence_numbers": [],
+      "evidence_phrases": [],
+      "evidence_chunks": {},
+      "expected_chunks": [],
+      "expected_pages": []
+    }
+  ]
+}
